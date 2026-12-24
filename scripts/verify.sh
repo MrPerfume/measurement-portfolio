@@ -11,6 +11,7 @@ use_ripgrep() {
 public_files() {
     if use_ripgrep; then
         rg --files --hidden \
+            -g '!.git' \
             -g '!.git/**' \
             -g '!.pages-dist/**' \
             -g '!output/**' \
@@ -21,6 +22,7 @@ public_files() {
     fi
 
     find . -type f \
+        -not -path './.git' \
         -not -path './.git/*' \
         -not -path './.pages-dist/*' \
         -not -path './output/*' \
@@ -34,6 +36,7 @@ scan_public_text() {
 
     if use_ripgrep; then
         rg -n -i --hidden \
+            -g '!.git' \
             -g '!.git/**' \
             -g '!.pages-dist/**' \
             -g '!output/**' \
@@ -100,7 +103,7 @@ if scan_public_text "$sensitive_pattern"; then
     exit 1
 fi
 
-private_boundary_pattern='/Users/[A-Za-z0-9._-]+/(\.codex|Documents/Dev)|测试环境部署工作日志|外部AI访问测试站说明|领导预览包|[0-9a-f]{40}'
+private_boundary_pattern='/Users/[A-Za-z0-9._-]+/(\.codex|Documents/Dev)|/home/[A-Za-z0-9._-]+/|测试环境部署工作日志|外部AI访问测试站说明|领导预览包|[0-9a-f]{40}'
 if scan_public_text "$private_boundary_pattern"; then
     echo 'Potential private path, document, or source-history reference found.' >&2
     exit 1

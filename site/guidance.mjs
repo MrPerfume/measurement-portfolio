@@ -1,4 +1,5 @@
 import { object, progress } from './domain/common.mjs';
+import { computeBaselineDiffs } from './domain/baseline.mjs';
 
 const readOnly = {
   weekly: '查看周单范围、正式预约、到场和结果进度；预约不等于已经执行。',
@@ -6,7 +7,9 @@ const readOnly = {
   lab: '查看在检轮次、剩余数量与提醒状态；结果未知的提醒停止重发。',
   returns: '查看当前轮次的取回、待领取与已领取数量，以及交接记录；登记由计量管理员完成。',
   certificate: '查看当前证书的匹配依据、冲突与复核状态；匹配建议不替代管理员人工确认。',
-  audit: '查看审计事实和各分支闭环条件；页面导航不会新增业务事实。'
+  audit: '查看审计事实、筛选三灯/双层台账事件与各分支闭环条件；页面导航不会新增业务事实。',
+  triage: '查看绿灯秒扫、黄灯硬伤拦停与紫灯视觉补扫分流结果；修改动作由计量管理员执行。',
+  baseline: '只读对照现行活台账、年初原始底板与变动对比；日常变更绝不覆写只读底板。',
 };
 
 function weeklyGuidance(state) {
@@ -64,6 +67,32 @@ function certificateGuidance(state) {
   return linked + '已完成当前候选检查和人工核对，可确认复核并推进结果；仍以提交时的业务守卫为准，证书确认不改变实物位置。';
 }
 
+function triageGuidance(state) {
+  const green = state.triage.samples.find((item) => item.lane === 'green');
+  const amber = state.triage.samples.find((item) => item.lane === 'amber');
+  const purple = state.triage.samples.find((item) => item.lane === 'purple');
+  const steps = [];
+  if (green?.status !== 'synced') steps.push('点击绿灯「一键更新活台账」顺延数字压力表到期日并联动双层台账');
+  if (!amber?.archiveDiff?.synced) steps.push('展开黄灯折叠区独立同步静态档案，验证 L1 硬伤仍被拦截');
+  if (purple?.status !== 'manual_review') steps.push('点击紫灯「模拟 AI 视觉补扫」观察无文字层内页提取并转人工核对');
+  return steps.length
+    ? '三灯分流演示：' + steps.join('；') + '。'
+    : '三项分流均已体验：可前往「双层台账 → 变动对比」核对到期日与档案变化，或在「审计闭环」检索事件。';
+}
+
+function baselineGuidance(state) {
+  const diffCount = computeBaselineDiffs(state).length;
+  if (state.ui.baselineTab === 'frozen') {
+    return '当前处于「年初原始底板（只读）」：共冻结 ' + state.baseline.frozen.length + ' 台，零编辑入口；活台账变动不会改写此处任意字段。';
+  }
+  if (state.ui.baselineTab === 'diff') {
+    return diffCount
+      ? '当前展示 ' + diffCount + ' 项变动对比，列出活台账相对年初底板的新增、调拨、顺延与档案同步前后值。'
+      : '当前活台账与年初底板完全一致；可返回活台账调拨/新增，或去「三灯分流」同步绿灯证。';
+  }
+  return '可在现行活台账执行车间调拨或新增年中设备（当前与年初底板差异 ' + diffCount + ' 项），再切到「年初原始底板」确认冻结不变。';
+}
+
 /** 只读派生当前任务，不保存引导状态、不执行动作，不以全局版本代替场景与分工。 */
 export function taskGuidance(state) {
   if (state.activeRole === 'manager') return '管理者只读：' + readOnly[state.activeScenario];
@@ -77,6 +106,8 @@ export function taskGuidance(state) {
     case 'weekly': text = weeklyGuidance(state); break;
     case 'returns': text = returnGuidance(state); break;
     case 'certificate': text = certificateGuidance(state); break;
+    case 'triage': text = triageGuidance(state); break;
+    case 'baseline': text = baselineGuidance(state); break;
     case 'intake': {
       const items = state.objects.filter((item) => item.source === 'intake');
       text = items.some((item) => item.physical === 'ready') ? '核对接收清单，接收正常设备；异常设备保留待办，再从已接收设备形成送出轮次。'
@@ -86,7 +117,7 @@ export function taskGuidance(state) {
       break;
     }
     case 'lab': text = '查看当前在检轮次、剩余数量和提醒状态；有实际交接时进入取回与领取。44 天不提醒，结果未知停止重发。'; break;
-    case 'audit': text = '查看审计记录与各分支未完成条件；预约、实物、结果和证书分别留下依据，导航不新增事实。'; break;
+    case 'audit': text = '查看审计记录与各分支未完成条件；支持按编号、动作或对象关键词筛选，导航不新增事实。'; break;
   }
   return '计量管理员：' + text;
 }

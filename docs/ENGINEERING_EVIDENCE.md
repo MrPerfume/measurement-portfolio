@@ -2,6 +2,21 @@
 
 ## 当前发布记录
 
+**2026-12 v2.0 升级（完成两阶段本地验证）**：升级为暖纸工业高密风、5 块精简信息架构、产品与全栈工程代表作定位、4 篇 2026-11～12 月架构取舍案例与 8 场景纯静态交互沙箱（新增「三灯分流」「双层台账」跨场景联动及审计检索）。已替换 6 张 12 月隔离后台 `1600×900` 脱敏合成图并重截 3 张暖纸风 `1440×1000` 原型案例图。本地实跑：`bash scripts/verify.sh` 7/7 通过（20 项 PHP／57 断言、52 项 Node 单测）、`npm run test:e2e` 18 项 Chromium 三视口全部通过。
+
+## 规则到测试的映射（v2.0）
+
+| 业务规则 / 工程防线 | 实现位置 | 验证方式 | 覆盖边界 |
+| --- | --- | --- | --- |
+| 三灯分流与 L1 硬伤解耦 | `site/domain/triage.mjs` | Node 单测 + 三视口 E2E | 绿灯联动活台账顺延与幂等；黄灯档案同步不核销硬伤；紫灯停在人工核对态 |
+| 双层台账与底板不可变 | `site/domain/baseline.mjs` | Node 单测 + 三视口 E2E | 只读底板零编辑入口且逐行冻结；新增/调拨/顺延实时计算差异 |
+| UI 排版与控件契约守护 | `site/select-control.mjs`、`scripts/verify-pages.php` | 静态扫描 + 三视口 E2E | 零裸 `<select>`/`<datalist>`/`<details>`/原生弹窗，零中文 `break-all` |
+| 非法 URL 防注入回退 | `site/app.mjs`、`site/state.mjs` | Node 单测 + 三视口 E2E | 白名单 8 场景，非法 `?scenario=<script>` 回退默认场景且不落 DOM |
+| 原 6 场景状态机与幂等 | `src/`、`site/domain/` | 20 项 PHP + Node 回归 | 预约/到场/实物/结果/证书独立推进，既有 PHP 领域内核零破坏 |
+| 脏样本全生命周期演练 | 私有隔离测试沙箱 | 旋转无 EXIF 照片 / 加密表格 / 多页混合 PDF | 历史质量纪律摘要，公开仓不含真实样本或内部日志 |
+
+## 历史记录
+
 **2026-10-25 部门协同、证书识别与台账核对说明更新**：首页新增可直达的近期实践，仓库说明同步；六场景交互、状态模型与九张历史合成图保留。检查与发布阶段见[本次记录](INTERACTION_QA.md#practice-20261025)，远端执行结果见 [Verify](https://github.com/MrPerfume/measurement-portfolio/actions/workflows/verify.yml) 与 [Pages](https://github.com/MrPerfume/measurement-portfolio/actions/workflows/pages.yml)。完整系统进展属于项目记录的摘要，不由本站测试证明。
 
 ## 从业务判断核实我的贡献

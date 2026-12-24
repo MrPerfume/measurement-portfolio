@@ -2,9 +2,12 @@ import { canonical, clone, requireRule } from './domain/common.mjs';
 import { physicalAction } from './domain/physical.mjs';
 import { weeklyAction } from './domain/weekly.mjs';
 import { certificateAction, makeCertificate } from './domain/certificates.mjs';
+import { triageAction } from './domain/triage.mjs';
+import { baselineAction } from './domain/baseline.mjs';
 
 export const ACTIONS = Object.freeze({
   SET_ROLE: 'setRole', SET_SCENARIO: 'setScenario', SET_CONTEXT: 'setContext',
+  SET_BASELINE_TAB: 'setBaselineTab', TOGGLE_DISCLOSURE: 'toggleDisclosure', SET_AUDIT_QUERY: 'setAuditQuery',
   EDIT_FORM: 'editForm', SELECT_CERTIFICATE: 'selectCertificate', SELECT_CANDIDATE: 'selectCandidate',
   EDIT_CERTIFICATE: 'editCertificate', RESET: 'reset',
   MARK_EXCEPTION: 'markException', RECEIVE: 'receive', SEND: 'send', RECORD_REMINDER: 'recordReminder',
@@ -12,21 +15,41 @@ export const ACTIONS = Object.freeze({
   CREATE_WEEKLY: 'createWeekly', PUBLISH_WEEKLY: 'publishWeekly', PROPOSE_SCHEDULE: 'proposeSchedule',
   DECIDE_SCHEDULE: 'decideSchedule', REGISTER_ATTENDANCE: 'registerAttendance',
   RECORD_EXECUTION: 'recordExecution', LOAD_EVIDENCE: 'loadEvidence', CHECK_MATCH: 'checkMatch',
-  CONFIRM_LINK: 'confirmLink', CONFIRM_CERTIFICATE: 'confirmCertificate', SKIP_CERTIFICATE: 'skipCertificate'
+  CONFIRM_LINK: 'confirmLink', CONFIRM_CERTIFICATE: 'confirmCertificate', SKIP_CERTIFICATE: 'skipCertificate',
+  APPLY_GREEN_TRIAGE: 'applyGreenTriage', ATTEMPT_AMBER_DIRECT: 'attemptAmberDirectSync',
+  SYNC_AMBER_ARCHIVE: 'syncAmberArchive', RUN_PURPLE_VISION: 'runPurpleVisionScan',
+  TRANSFER_BASELINE: 'transferBaselineDevice', ADD_BASELINE: 'addBaselineDevice',
 });
 
 const physicalTypes = ['markException', 'receive', 'send', 'recordReminder', 'registerReturn', 'confirmPickup'];
 const weeklyTypes = ['createWeekly', 'publishWeekly', 'proposeSchedule', 'decideSchedule', 'registerAttendance'];
 const certificateTypes = ['recordExecution', 'loadEvidence', 'checkMatch', 'confirmLink', 'confirmCertificate', 'skipCertificate'];
-export const SCENARIO_IDS = ['weekly', 'intake', 'lab', 'returns', 'certificate', 'audit'];
+const triageTypes = ['applyGreenTriage', 'attemptAmberDirectSync', 'syncAmberArchive', 'runPurpleVisionScan'];
+const baselineTypes = ['transferBaselineDevice', 'addBaselineDevice'];
+export const SCENARIO_IDS = ['weekly', 'intake', 'lab', 'returns', 'certificate', 'audit', 'triage', 'baseline'];
 
 export function createInitialState(data) {
   const state = {
     data: clone(data), activeRole: 'metrology', activeScenario: 'intake',
     objects: [], labRecords: [], receipts: [], certificates: [],
     weekly: { id: data.weekly.id, created: false, published: false, groupIds: [], scopeIds: [], proposals: [], appointments: [], visits: [] },
+    triage: { samples: clone(data.triage?.samples || []) },
+    baseline: {
+      frozenDate: data.baseline?.frozenDate || '2026-01-01',
+      frozen: clone(data.baseline?.devices || []),
+      live: clone(data.baseline?.devices || []),
+      nextSeq: 1,
+    },
     events: clone(data.auditSeed), operations: {}, revision: 0, nextRound: 1, nextCertificate: 1,
-    notice: null, ui: { roundId: data.lab.records[0].id, certificateId: null, forms: {} }
+    notice: null,
+    ui: {
+      roundId: data.lab.records[0].id,
+      certificateId: null,
+      baselineTab: 'live',
+      auditQuery: '',
+      disclosures: {},
+      forms: {},
+    },
   };
   for (const item of data.intake.items) state.objects.push({ ...clone(item), physical: item.status, track: 'external', source: 'intake', result: null, certificateConfirmed: false });
   for (const record of data.lab.records) {
@@ -72,6 +95,20 @@ export function reduceDemo(state, action) {
       return { ...state, activeScenario: action.scenario, notice: null };
     }
     const next = clone(state);
+    if (action.type === ACTIONS.SET_BASELINE_TAB) {
+      requireRule(['live', 'frozen', 'diff'].includes(action.tab), '台账视图不存在。');
+      next.ui.baselineTab = action.tab;
+      return { ...next, notice: null };
+    }
+    if (action.type === ACTIONS.TOGGLE_DISCLOSURE) {
+      requireRule(typeof action.id === 'string' && action.id.length > 0, '折叠面板标识无效。');
+      next.ui.disclosures[action.id] = action.expanded === true;
+      return next;
+    }
+    if (action.type === ACTIONS.SET_AUDIT_QUERY) {
+      next.ui.auditQuery = String(action.query ?? '').slice(0, 60);
+      return next;
+    }
     if (action.type === ACTIONS.SET_CONTEXT) {
       requireRule(action.key === 'roundId' && state.labRecords.some((record) => record.id === action.value), '轮次不存在。');
       next.ui.roundId = action.value;
@@ -81,7 +118,7 @@ export function reduceDemo(state, action) {
       return { ...next, notice: null };
     }
     if (action.type === ACTIONS.EDIT_FORM) {
-      requireRule(['weekly', 'proposal', 'attendance', 'execution', 'returns', 'pickup'].includes(action.form), '表单不存在。');
+      requireRule(['weekly', 'proposal', 'attendance', 'execution', 'returns', 'pickup', 'baselineTransfer', 'baselineAdd'].includes(action.form), '表单不存在。');
       next.ui.forms[action.form] = clone(action.values);
       return next;
     }
@@ -100,7 +137,8 @@ export function reduceDemo(state, action) {
       }
       return { ...next, notice: null };
     }
-    requireRule([...physicalTypes, ...weeklyTypes, ...certificateTypes].includes(action.type), '动作不存在。');
+    const allActionTypes = [...physicalTypes, ...weeklyTypes, ...certificateTypes, ...triageTypes, ...baselineTypes];
+    requireRule(allActionTypes.includes(action.type), '动作不存在。');
     requireRule(canAct(state, action.type), '当前角色不能执行此动作；请切换相应分工视角。');
     const payload = { ...action };
     delete payload.operationKey;
@@ -114,7 +152,15 @@ export function reduceDemo(state, action) {
         return notice(state, 'neutral', '已复用此前操作结果，没有重复留痕。');
       }
     }
-    const handler = physicalTypes.includes(action.type) ? physicalAction : weeklyTypes.includes(action.type) ? weeklyAction : certificateAction;
+    const handler = physicalTypes.includes(action.type)
+      ? physicalAction
+      : weeklyTypes.includes(action.type)
+        ? weeklyAction
+        : certificateTypes.includes(action.type)
+          ? certificateAction
+          : triageTypes.includes(action.type)
+            ? triageAction
+            : baselineAction;
     const message = handler(next, action);
     if (key !== undefined) Object.defineProperty(next.operations, key, { value: fingerprint, enumerable: true, writable: true, configurable: true });
     next.revision += 1;

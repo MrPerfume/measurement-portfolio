@@ -1,4 +1,13 @@
-# v1.1 交互验收记录
+# 交互验收记录
+
+<a id="v2-upgrade-202612"></a>
+## 2026-12 v2.0 升级（两阶段本地全量验收）
+
+- 升级范围：暖纸工业高密风视觉体系、5 块精简信息架构、产品与全栈工程代表作定位、顶栏边界徽章与弹层、4 篇 2026-11～12 月架构取舍案例、8 场景交互沙箱（新增「三灯分流」「双层台账」跨场景联动及审计检索）、全站清零裸原生 `<select>` / `<details>` / 原生弹窗与中文 `break-all`。
+- 素材更新：已将 6 张审核通过的 12 月隔离后台 `1600×900` 脱敏合成图替换入库并对齐 `#evidence` 图注；执行 `npm run capture` 重截 3 张暖纸风 `1440×1000` 交互原型案例图（`assets/cases/01-weekly.png`、`02-returns.png`、`03-review.png`）并完成目视核查，顺手修复手机端工作区状态文案折行与首屏 `<h1>` 孤字换行。
+- 实跑结果：
+  - `bash scripts/verify.sh`：7/7 全部通过（24 PHP 文件 `php -l`、20 项 PHP／57 断言、52 项 Node 单测、8 场景与 12 个 ESM 模块同内容哈希 `?v=16hex` 校验、9 张 PNG 精确尺寸校验、`composer.json`、禁止文件、敏感词与 `/home/` `/Users/` 40 位 SHA 及公开 URL 白名单扫描）。
+  - `npm run test:e2e`：**18 / 18 通过**（6 类核心流程 × `1440×900`、`768×1024`、`390×844` 三视口）；全程 0 console error/warning、0 外部请求、0 Cookie、0 `localStorage`/`sessionStorage`、0 横向溢出、全站 0 裸 `<select>`/`<datalist>`/`<details>`。
 
 <a id="practice-20261025"></a>
 ## 2026-10-25 完整系统近期实践同步

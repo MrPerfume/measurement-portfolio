@@ -1,5 +1,12 @@
 # 公开边界
 
+## 2026-12 v2.0 边界说明
+
+- v2.0 维持零运行时依赖、原生 ESM + CSS、严格 CSP（`default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'`），无外部字体/CDN/API、无 Cookie、无 `localStorage`/`sessionStorage`。
+- 4 篇 2026-11～12 月架构取舍案例与新增 2 个合成交互场景（`triage`、`baseline`）均经完全脱敏重新建模；绝不包含任何真实公司/人员/机构名称、真实域名、真实证书样本、内部日志、私有路径或私有仓 40 位提交标识。
+- 顶栏「纯静态合成演示」徽章与页脚声明收敛分散免责文本，完整边界说明集中于 `#boundary` 锚点与本文件。
+- 6 张隔离后台 `1600×900` 合成图已替换完毕，3 张交互原型 `1440×1000` 案例图已重截并经目视核查；`LICENSE` 保持查看与技术评估边界，不改为开源协议。
+
 ## 原则与当前状态
 
 公开的是重新建模的业务判断、合成原型和可重复测试，不是企业系统副本。上次演示引导与推荐案例收口见 [PR #9 回执](https://github.com/MrPerfume/measurement-portfolio/pull/9#issuecomment-6107206105)。本轮仅优化手机场景定位、交接反馈与工程证据阅读顺序，已获实施、测试／CI 后合入并发布 Pages 授权；个人主页 README、Bio、Website、仓库简介、置顶顺序和其他项目保持，不涉及业务系统部署或额外个人资料。

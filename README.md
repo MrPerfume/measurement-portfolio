@@ -1,75 +1,65 @@
-# 计量数字化管理作品集｜Measurement Portfolio
+# 工业计量数字化系统实践｜Measurement Portfolio
 
-> 计量现场管理与数字化实施实践：围绕送检安排、设备交接、证书复核和台账核对，主导需求梳理、业务规则与验收，推动使用部门、计量室与检测单位之间的流程协同。
+> 工业计量数字化系统实践：业务规则建模、架构权衡、AI 落地与可验证工程防线。
 
-[实施案例](https://mrperfume.github.io/measurement-portfolio/#implementation) · [交互演示](https://mrperfume.github.io/measurement-portfolio/#cases) · [业务说明](docs/BUSINESS_FLOWS.md) · [工程记录](docs/ENGINEERING_EVIDENCE.md) · [GitHub Profile](https://github.com/MrPerfume)
+[在线演示](https://mrperfume.github.io/measurement-portfolio/) · [4 篇架构取舍](https://mrperfume.github.io/measurement-portfolio/#cases) · [8 场景交互沙箱](https://mrperfume.github.io/measurement-portfolio/#demo) · [业务说明](docs/BUSINESS_FLOWS.md) · [工程证据](docs/ENGINEERING_EVIDENCE.md) · [GitHub Profile](https://github.com/MrPerfume)
 
-## 我负责什么
+## 核心能力与作品集结构
 
-- **计量业务梳理**：明确送检计划、实际到场、实物交接与证书确认各自的处理条件。
-- **流程与角色设计**：梳理使用部门、计量管理员与检测单位的分工，形成申报、排期、交接和查询流程。
-- **记录与台账核对**：区分原始检测记录、当前台账和送检轮次，保留设备身份关联及人工差异确认。
-- **验收验证**：定义代表场景，通过原型、现有测试与项目记录检查数量、状态和操作记录。
+本仓库为面向工业计量全生命周期的公开重构作品集（产品与全栈工程代表作），采用 **暖纸工业高密风** 与 **零运行时依赖的原生 ESM + CSS** 实现，严格遵循纯静态 CSP `connect-src 'none'` 与 `form-action 'none'`。
 
-希望继续参与设备与质量数字化管理、工业软件实施工作。
-
-## 实施主案例：部门送检协同与证书查询
-
-**现场起点**：使用部门需要确认本次申报数量、设备去向、领取进度和历次证书；分散的入口与逐项核对增加了查找任务的负担。
-
-| 实施环节 | 我的工作与方案 |
-| --- | --- |
-| 需求梳理 | 将部门需求整理为申报、送检、领取与证书查询四类任务，明确各角色需要的信息 |
-| 流程设计 | 按计划组申报数量，送检与领取分别跟进；证书按设备分组、分页查询历史 |
-| 验收验证 | 明确计划数量、实际交接与证书记录各自的确认条件；项目记录包含桌面与模拟手机代表场景检查 |
-| 交付进展 | 部门门户于 2026-10-24 部署测试站，25 日补充证书分组归档 |
-
-实际工作已有部分通知、查询与协同使用；新增功能的使用规模与收益尚待确认。这里根据既有记录说明实施过程，详细情况见[部门协同案例](docs/BUSINESS_FLOWS.md#department-portal-case)。
-
-## 先体验一个案例
-
-先看[三个代表案例](https://mrperfume.github.io/measurement-portfolio/#cases)，推荐从分批取回开始，再体验周报检与连续复核。
-
-| 现场问题 | 我的处理 | 如何验证 |
+| 板块 | 内容 | 入口 |
 | --- | --- | --- |
-| 同批设备回计量室、部门直领或继续在检 | 逐台记录实际去向，保留未取回设备的在检状态 | [分批取回](https://mrperfume.github.io/measurement-portfolio/?scenario=returns#demo)：核对剩余数量与交接记录 |
-| 一次报检分多次到场，排期还会调整 | 分别记录预约、到场与结果，改期保留原预约 | [周报检](https://mrperfume.github.io/measurement-portfolio/?scenario=weekly#demo)：检查改期和重复到场处理 |
-| 连续复核多份证书，容易丢失处理进度 | 分开匹配建议、人工关联与复核完成，保留进度和待办 | [连续复核](https://mrperfume.github.io/measurement-portfolio/?scenario=certificate#demo)：检查重复确认、失败与返回后的上下文 |
+| 首屏能力矩阵 | 两段极速扫证 + AI 兜底、双层不可变台账、四端协同 PWA、零玩具 Mock 工程防线 | [`#top`](https://mrperfume.github.io/measurement-portfolio/#top) |
+| 4 篇架构取舍（2026-11～12） | 现场硬约束 → 方案权衡（为何拒绝另一条路）→ 可验证证据 | [`#cases`](https://mrperfume.github.io/measurement-portfolio/#cases) |
+| 8 场景交互沙箱 | 兼容原 6 场景 + 新增「三灯分流」「双层台账」跨场景联动与审计检索 | [`#demo`](https://mrperfume.github.io/measurement-portfolio/#demo) |
+| 工程证据与视觉画廊 | 规则→测试映射表、3 张交互原型案例图、6 张隔离后台合成图及历史性能对照 | [`#evidence`](https://mrperfume.github.io/measurement-portfolio/#evidence) |
+| 公开边界与许可 | 纯静态合成边界、评估许可说明与安全核查链接 | [`#boundary`](https://mrperfume.github.io/measurement-portfolio/#boundary) |
 
-首次体验可勾选一台设备 → 选择“取回计量室” → 登记 → 查看在检从 2 变 1 → 查看本次审计。已有操作时以当前明细为准；刷新恢复初始数据并进入链接指定场景，重置恢复默认场景。
+## 四篇 2026-11～12 月架构取舍
 
-完整演示包含六场景、两条分支和三个角色。详细规则、交互原型截图与原后台六图见[业务说明](docs/BUSINESS_FLOWS.md)。
+1. **[证书两段极速扫描与 AI 视觉退位兜底](docs/BUSINESS_FLOWS.md#triage-case)**：首页秒扫 + 后台静默补全文不卡入库；AI 退位为紫灯扫不出含「见内页」多页扫描件的视觉补扫救兵；L1 硬伤（跨厂区抬头开串、标准器超期等）严禁直出，静态档案差异折叠按需同步且绝不核销硬伤；支持量程单位拆合语义比对（`0~0.1MPa` ↔ `0~100kPa`）与多台合证精准校验。
+2. **[双层台账架构（年初只读底板 vs 现行活台账）](docs/BUSINESS_FLOWS.md#baseline-case)**：物理隔离只读表冻结年初底数，日常编辑、证书同步与车间调拨只写现行活台账；顶栏双轨切换、实时变动对比与防公式注入双表独立导出。
+3. **[四端协同与安卓 PWA 现场闭环](docs/BUSINESS_FLOWS.md#six-scenarios-overview)**：管理后台、使用部门钉钉极简入口、第三方检测机构免登门户、领导只读看板分工协同，串起预约期 → 开证期 → 异常跟进 → 证齐一键结案。
+4. **[可验证工程防线与「不靠玩具 Mock」纪律](docs/ENGINEERING_EVIDENCE.md)**：MariaDB 查询预算约束、CI 静态 UI 防呆守护（拦截裸 `<select>` / 中文 `break-all` / `window.confirm` / 1 字操作钮）与隔离沙箱真实脱敏脏样本演练。
+
+## 8 场景纯静态交互沙箱
+
+- **现场协同**：[`?scenario=weekly#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=weekly#demo)（周报检）
+- **实物外送**：[`?scenario=intake#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=intake#demo)（计划外收件） · [`?scenario=lab#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=lab#demo)（在检跟进） · [`?scenario=returns#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=returns#demo)（取回与领取）
+- **共同闭环**：[`?scenario=certificate#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=certificate#demo)（连续复核） · [`?scenario=audit#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=audit#demo)（审计闭环，支持实时关键词检索）
+- **2026-12 新增**：
+  - [`?scenario=triage#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=triage#demo)（**三灯分流与硬伤解耦**：绿灯直通联动活台账顺延、黄灯硬伤拦停 + 档案同步不核销硬伤、紫灯模拟 AI 视觉补扫转人工核对）
+  - [`?scenario=baseline#demo`](https://mrperfume.github.io/measurement-portfolio/?scenario=baseline#demo)（**双层台账与年初底板对比**：现行活台账 / 只读年初底板 / 变动对比 3 态切换）
 
 ![统一管理概览：后台隔离环境合成截图，非交互原型](assets/screenshots/01-system-overview.png)
 
-## 验证与边界
-
-公开演示只使用合成数据与页面内存，无登录、数据库、上传、接口、统计或持久化。固定演示时刻为 2026-09-07 17:00（北京时间）；角色是分工模拟，非身份鉴权。
-
-10 月 11 日公开版本的验证为 **20 项 PHP／57 个断言、46 项 Node、48 项 Chromium**，见[历史交互验收](docs/INTERACTION_QA.md#mobile-feedback-20261011)；10 月 25 日内容更新检查见[对应记录](docs/INTERACTION_QA.md#practice-20261025)，不累计历次数量。PHP 验证既有领域内核，Node 与浏览器验证六场景、导航、任务引导和交接反馈，不代表生产收益、合规认证或完整系统全面验收。
-
-## 近期业务实践（完整系统案例说明）
-
-截至 **2026-10-25**，以下为完整系统的业务实践说明，六场景交互沿用 10 月 11 日版本。[直接看近期实践](https://mrperfume.github.io/measurement-portfolio/#recent-practice)；[发布记录](docs/ENGINEERING_EVIDENCE.md#当前发布记录)列出当次检查与实际发布状态。
-
-- [使用部门按计划组协同与证书查询](docs/BUSINESS_FLOWS.md#department-portal-case)：按计划组申报数量，送检和领取分别跟进；按设备分组、分页查询证书历史。10 月 24—25 日相关版本部署测试站并补充归档。
-- [检测单位排期与分组清单](docs/BUSINESS_FLOWS.md#mobile-plan-case)：人员与日期确认、计划组编排、版本冻结及分批执行。既有代表场景验收与后续功能进展分开记录。
-- [原始检测记录与车间台账分离](docs/BUSINESS_FLOWS.md#inspection-record-case)：保留来源、历史设备身份与关联，分别管理原始记录、台账和送检轮次。
-- [证书识别、登记与台账差异确认](docs/ENGINEERING_EVIDENCE.md#certificate-workflow-case)：PDF／OCR 辅助提取，先核对身份与日期，再预览差异、人工确认；执行时复查权限和并发变化，符合条件才可撤回。未识别与冲突项保留人工待办。
-
-实际工作已有部分通知、查询与协同使用；新增代码、测试站交付和历史截图不证明全部新功能已实际使用，覆盖人数、设备量与节省工时仍未新增确认。原[部门进度通报案例](docs/BUSINESS_FLOWS.md#department-progress-case)及历史日期保留。
-
-## 本地预览
-
-在仓库根目录执行：
+## 本地预览与验证
 
 ```bash
 bash scripts/build-pages.sh
 php -S localhost:4173 -t .pages-dist
 ```
 
-结束按 Ctrl+C。开发工具安装、测试和截图命令见[工程说明](docs/ENGINEERING_EVIDENCE.md#本地体验与验证)。
+非浏览器校验（PHP 语法、20 项 PHP 领域测试、Node 8 场景单测、构建与 UI 契约守护、敏感词与 URL 白名单扫描）：
 
-[架构](docs/ARCHITECTURE.md) · [状态测试](site/tests/) · [端到端测试](e2e/) · [公开边界与发布准备](docs/PUBLICATION_BOUNDARY.md) · [安全核查](docs/SECURITY_AUDIT.md) · [许可证](docs/LICENSE_AND_DATA_BOUNDARY.md)
+```bash
+bash scripts/verify.sh
+```
 
-许可证仅允许作品集查看与技术评估，不是开源许可证。完整系统的身份鉴权、并发数据库、真实消息、PDF/OCR 和部署不由本原型证明。
+浏览器端到端测试（`1440×900` / `768×1024` / `390×844` 三视口全量验收）：
+
+```bash
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run test:e2e
+```
+
+## 公开边界与许可
+
+- 所有演示数据均为人工合成（固定参考时刻 `2026-09-07 17:00`），仅保存于页面内存，零外呼、零 Cookie、零持久化。
+- 不包含任何真实公司/人员/检测机构名称、真实测试站域名、真实证书样本、内部日志、私有路径或私有仓 40 位提交标识。
+- 不虚构覆盖人数、设备总量或节省工时百分比；历史性能对照保留原始测试边界说明。
+- 详见 [架构](docs/ARCHITECTURE.md) · [业务流程](docs/BUSINESS_FLOWS.md) · [工程证据](docs/ENGINEERING_EVIDENCE.md) · [交互验收](docs/INTERACTION_QA.md) · [公开边界](docs/PUBLICATION_BOUNDARY.md) · [安全核查](docs/SECURITY_AUDIT.md) · [许可说明](docs/LICENSE_AND_DATA_BOUNDARY.md)。
+
+`LICENSE` 仅允许作品集查看与技术评估，不是开源许可证。
