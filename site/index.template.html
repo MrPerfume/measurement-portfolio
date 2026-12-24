@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="计量现场管理与数字化实施实践：送检协同、证书复核与台账核对；展示需求梳理、流程设计、验收验证及测试站交付案例。">
+  <meta name="theme-color" content="#faf9f7">
+  <meta name="description" content="工业计量数字化系统实践：业务规则建模、架构权衡、AI 落地与可验证工程防线。含 4 篇架构取舍案例与 8 场景纯静态合成交互沙箱。">
   <meta name="robots" content="index,follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="计量数字化管理作品集">
-  <meta property="og:description" content="从计量现场需求到系统交付，了解部门送检协同与证书查询的实施过程，再体验三个业务场景。">
+  <meta property="og:title" content="工业计量数字化系统实践｜Measurement Portfolio">
+  <meta property="og:description" content="业务规则建模、架构权衡、AI 落地与可验证工程防线；含 8 场景纯静态交互沙箱。">
   <meta property="og:url" content="https://mrperfume.github.io/measurement-portfolio/">
   <meta property="og:image" content="https://mrperfume.github.io/measurement-portfolio/assets/screenshots/01-system-overview.png">
   <link rel="canonical" href="https://mrperfume.github.io/measurement-portfolio/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>计量数字化管理作品集</title>
+  <title>工业计量数字化系统实践｜Measurement Portfolio</title>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -25,116 +25,240 @@
     <a class="brand" href="#top" aria-label="返回作品集首页">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span>
-        <strong>Measurement Practice</strong>
-        <small>计量数字化管理作品集</small>
+        <strong>Measurement Portfolio</strong>
+        <small>工业计量数字化系统实践</small>
       </span>
     </a>
-    <nav class="header-links" aria-label="页面导航">
-      <a href="#implementation">实施案例</a>
-      <a href="#cases">业务场景</a>
-      <a href="#demo">交互演示</a>
-      <a href="#evidence">工程证据</a>
-      <a class="github-link" href="https://github.com/MrPerfume" target="_blank" rel="noreferrer">GitHub Profile <span aria-hidden="true">↗</span></a>
-    </nav>
+
+    <div class="header-right">
+      <button type="button" class="boundary-pill" data-open-boundary aria-haspopup="dialog" aria-controls="boundary-dialog">
+        <svg class="ui-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+          <rect x="3" y="7" width="10" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5.3 7V5a2.7 2.7 0 015.4 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>纯静态合成演示</span>
+      </button>
+      <nav class="header-links" aria-label="页面导航">
+        <a href="#cases">架构取舍</a>
+        <a href="#demo">交互沙箱</a>
+        <a href="#evidence">工程证据</a>
+        <a href="#boundary">公开边界</a>
+        <a class="github-link" href="https://github.com/MrPerfume/measurement-portfolio" target="_blank" rel="noreferrer">源码 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
 
   <main id="main-content">
+    <!-- 1. 首屏 Hero：左叙事 + 右 4 大核心能力矩阵卡 -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">送检协同 · 证书复核 · 设备台账</p>
-        <h1 id="hero-title"><span>计量现场管理</span><span>与工业软件实施</span></h1>
-        <p class="hero-lede">围绕送检安排、设备交接、证书复核和台账核对，主导需求梳理、业务规则与验收，推动使用部门、计量室和检测单位之间的流程协同。</p>
+        <p class="eyebrow">工业计量数字化 · 产品与全栈工程代表作</p>
+        <h1 id="hero-title">业务规则建模、<br>架构权衡与<span>可验证工程防线</span></h1>
+        <p class="hero-lede">工业计量数字化系统实践：业务规则建模、架构权衡、AI 落地与可验证工程防线。围绕真实车间送检、证档核对与年度盘点硬约束，以零依赖纯静态沙箱复现关键状态机。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#implementation">先看实施案例</a>
-          <a class="button button-secondary" href="#demo">进入交互演示</a>
-          <a class="button button-secondary" href="https://github.com/MrPerfume/measurement-portfolio" target="_blank" rel="noreferrer">查看公开源码 <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="#demo">体验 8 场景交互沙箱</a>
+          <a class="button button-secondary" href="#cases">阅读 4 篇架构取舍</a>
+          <a class="button button-quiet" href="https://github.com/MrPerfume" target="_blank" rel="noreferrer">GitHub Profile <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="demo-boundary">业务记录截至 2026-10-25 · <a href="#implementation">查看部门协同的实施过程与交付状态</a></p>
-        <ul class="hero-proof" aria-label="核心证明">
-          <li><strong>计量业务</strong><span>送检、实物交接、证书复核与台账核对</span></li>
-          <li><strong>实施工作</strong><span>需求梳理、角色流程设计与验收条件</span></li>
-          <li><strong>交付进展</strong><span>相关版本测试站交付，部分协同已实际使用</span></li>
-        </ul>
+        <dl class="hero-facts" aria-label="作品集基准信息">
+          <div><dt>记录周期</dt><dd class="tabular">2026-11～12</dd></div>
+          <div><dt>演示沙箱</dt><dd class="tabular">8 场景 · 3 视角</dd></div>
+          <div><dt>运行时</dt><dd>原生 ESM · 零外呼</dd></div>
+        </dl>
       </div>
 
-      <aside class="hero-summary" aria-label="计量工作与实施职责概览">
-        <p class="eyebrow">工作与交付概览</p>
-        <h2>把现场任务<br>组织成系统流程</h2>
-        <dl class="summary-scope">
-          <div><dt>送检与交接</dt><dd>计划组、分次到场、计量室取回与部门直领，分别跟进实际进度。</dd></div>
-          <div><dt>证书与台账</dt><dd>核对设备身份和日期，保留历史关联，预览差异后人工确认。</dd></div>
-          <div><dt>跨角色协同</dt><dd>使用部门申报、检测方提排期建议、计量管理员确认，明确各方任务。</dd></div>
-        </dl>
-        <div class="summary-status"><span>我的职责</span><strong>需求梳理 · 业务规则 · 验收验证</strong></div>
-        <a class="summary-link" href="#implementation">查看实施案例 <span aria-hidden="true">↗</span></a>
+      <aside class="hero-matrix" aria-label="四大核心能力矩阵">
+        <a class="matrix-card" href="#case-triage">
+          <span class="matrix-index tabular">01</span>
+          <span class="badge badge-purple">AI 退位兜底</span>
+          <h2>两段极速扫证 + AI 兜底</h2>
+          <p>首页秒扫不卡入库，紫灯无文字层扫描件按需唤视觉补扫；L1 硬伤与静态档案解耦，严禁带病直出。</p>
+          <span class="matrix-link">看取舍与沙箱 <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="matrix-card" href="#case-baseline">
+          <span class="matrix-index tabular">02</span>
+          <span class="badge badge-warning">不可变快照</span>
+          <h2>双层不可变台账</h2>
+          <p>物理隔离年初只读底板与现行活台账，顶栏双轨切换、实时变动对比与防公式注入双表独立导出。</p>
+          <span class="matrix-link">看取舍与沙箱 <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="matrix-card" href="#case-pwa">
+          <span class="matrix-index tabular">03</span>
+          <span class="badge badge-success">四端协同</span>
+          <h2>四端协同 PWA</h2>
+          <p>管理后台冷启免白屏、部门钉钉极简入口、检测机构免登门户与领导只读看板，串起预约到结案。</p>
+          <span class="matrix-link">看取舍与沙箱 <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="matrix-card" href="#case-defense">
+          <span class="matrix-index tabular">04</span>
+          <span class="badge badge-neutral">质量守护</span>
+          <h2>零玩具 Mock 工程防线</h2>
+          <p>MariaDB 查询预算约束、CI 静态 UI 防呆守护与真实脱敏脏样本黄金全生命周期演练。</p>
+          <span class="matrix-link">看防线与证据 <b aria-hidden="true">→</b></span>
+        </a>
       </aside>
     </section>
 
-    <section class="evidence-section implementation-section" aria-labelledby="implementation">
+    <!-- 2. 4 篇 2026-11～12 月深度架构取舍案例 -->
+    <section class="cases-section" id="cases" aria-labelledby="cases-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Implementation in practice</p><h2 id="implementation" tabindex="-1">部门送检协同<br>与证书查询</h2></div>
-        <p>一个从现场需求、流程设计到测试站交付的计量数字化案例。我的工作是主导需求、业务规则与验收。</p>
-      </div>
-      <div class="implementation-case">
-        <p class="implementation-context"><strong>现场起点</strong> 使用部门需要知道本次该送多少、设备送到哪里、何时可以领取，以及去哪查历次证书。分散入口和逐项核对，增加了找任务与查资料的负担。</p>
-        <ol class="implementation-steps" aria-label="实施过程">
-          <li><h3>梳理需求</h3><p>将部门关心的问题整理为申报、送检、领取与证书查询四类任务，明确各角色需要的信息。</p></li>
-          <li><h3>设计流程</h3><p>按计划组申报数量，送检与领取分别跟进；证书按设备分组，分页查询历史。</p></li>
-          <li><h3>定义验收</h3><p>明确计划数量、实际交接与证书记录各自的确认条件；项目记录包含桌面与模拟手机代表场景检查。</p></li>
-          <li><h3>跟进交付</h3><p>部门门户于 2026-10-24 部署测试站，25 日补充证书分组归档，按阶段记录进展。</p></li>
-        </ol>
-        <div class="implementation-outcome"><strong>实际工作已有部分通知、查询与协同使用。</strong><p>新增功能的使用规模与收益尚待确认。本案例根据既有项目记录整理，完整系统进展与下方合成交互原型分别说明。</p></div>
-        <p class="case-route"><a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/BUSINESS_FLOWS.md#department-portal-case" target="_blank" rel="noreferrer">查看业务记录 ↗</a><span aria-hidden="true"> · </span><a href="#cases">体验相关业务场景</a></p>
-      </div>
-    </section>
-
-    <section class="cases-section evidence-section" id="cases" aria-labelledby="cases-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Decisions in practice</p><h2 id="cases-title" tabindex="-1"><span>三个案例，</span><span>三个业务判断</span></h2></div>
-        <p>先看现场问题、处理方式与验证方法，再选择一个案例亲手体验。</p>
-      </div>
-      <div class="case-stories">
-        <article><span class="case-tag">推荐先体验 · 实物交接 · 规则设计</span><h3>同批送出，不同方式取回</h3><p><strong>现场问题</strong> 有的设备回计量室，有的由部门直领，还有设备继续在检。</p><p><strong>我的处理</strong> 逐台登记实际去向，分别跟进计量室取回和部门直领，未取回设备继续保留在检状态。</p><p class="case-proof"><strong>如何验证</strong> 取回一台后核对剩余数量；缺资料时保留原状态，审计记录对应实际交接。</p><button class="button button-secondary" type="button" data-scenario="returns">体验双路径取回</button><a class="case-screenshot" href="assets/cases/02-returns.png" target="_blank" rel="noreferrer"><img src="assets/cases/02-returns.png" alt="交互原型：混合去向数量与取回、领取任务入口" width="1440" height="1000" loading="lazy"></a><small class="case-source">交互原型 · 本公开站点合成数据截图 · 点击查看原图</small></article>
-        <article><span class="case-tag">现场协同 · 流程梳理</span><h3>一次报检，多次到场</h3><p><strong>现场问题</strong> 排期会变，设备分次到场，整单状态容易失真。</p><p><strong>我的处理</strong> 将预约安排、实际到场与检测结果分别记录，改期保留原预约，分次执行各自跟进。</p><p class="case-proof"><strong>如何验证</strong> 待确认改期保留原预约；检查重复到场提示，结果与证书齐全后再完成整单。</p><button class="button button-secondary" type="button" data-scenario="weekly">体验周报检</button><a class="case-screenshot" href="assets/cases/01-weekly.png" target="_blank" rel="noreferrer"><img src="assets/cases/01-weekly.png" alt="交互原型：周单冻结范围、正式预约及分次到场统计" width="1440" height="1000" loading="lazy"></a><small class="case-source">交互原型 · 本公开站点合成数据截图 · 点击查看原图</small></article>
-        <article><span class="case-tag">单人工作流 · 验收设计</span><h3>连续复核，保留判断上下文</h3><p><strong>现场问题</strong> 反复进出详情容易丢进度，也容易把关联当作完成。</p><p><strong>我的处理</strong> 把匹配建议、确认关联与复核完成分开，连续处理时保留当前进度、输入和待办。</p><p class="case-proof"><strong>如何验证</strong> 重复确认不多记；失败保留输入；完成后定位下一份，返回时仍保留上下文。</p><button class="button button-secondary" type="button" data-scenario="certificate">体验连续复核</button><a class="case-screenshot" href="assets/cases/03-review.png" target="_blank" rel="noreferrer"><img src="assets/cases/03-review.png" alt="交互原型：连续证书队列、候选依据与人工复核工作区" width="1440" height="1000" loading="lazy"></a><small class="case-source">交互原型 · 本公开站点合成数据截图 · 点击查看原图</small></article>
-      </div>
-      <p class="case-route"><a href="#demo">进入完整演示</a><span aria-hidden="true"> · </span><a href="#evidence">查看验证依据</a></p>
-    </section>
-
-    <section class="rail-section" aria-labelledby="rail-title">
-      <div class="section-heading compact-heading">
         <div>
-          <p class="eyebrow">Calibration trace</p>
-          <h2 id="rail-title">两条业务路径，各自留下真实依据</h2>
+          <p class="eyebrow">Architecture trade-offs · 2026-11～12</p>
+          <h2 id="cases-title" tabindex="-1">四篇深度架构取舍</h2>
         </div>
-        <p>点击入口开始体验。现场到场与实物外送分别推进，共用证书和审计。</p>
+        <p>直入现场硬约束、明确拒绝的替代方案，以及公开可复现或可核查的验证路径。</p>
       </div>
-      <div class="branch-rail" aria-label="业务分支导航">
-        <div><span>现场协同</span><button type="button" data-scenario="weekly">周报检 → 排期 → 分次到场</button><small>预约不等于已经执行</small></div>
-        <div><span>实物外送</span><button type="button" data-scenario="intake">计划外收件</button><button type="button" data-scenario="lab">在检跟进</button><button type="button" data-scenario="returns">取回与领取</button></div>
-        <div><span>共同闭环</span><button type="button" data-scenario="certificate">连续证书复核</button><button type="button" data-scenario="audit">审计与证据回看</button><small>实物、结果、证书分别确认</small></div>
+
+      <div class="arch-grid">
+        <article class="arch-card" id="case-triage">
+          <header class="arch-card-head">
+            <span class="arch-num tabular">CASE 01</span>
+            <span class="badge badge-purple">扫证流水线 · AI 边界</span>
+          </header>
+          <h3>证书两段极速扫描与 AI 视觉退位兜底</h3>
+          <dl class="arch-triplet">
+            <div>
+              <dt>现场硬约束</dt>
+              <dd>批量入库不能被慢 OCR 或大模型拖死；含「见内页」无文字层多页扫描件无法靠本地文本层取齐字段；跨厂区委托方抬头开串、标准器超期、结论冲突等 L1 硬伤混入直通流会造成合规风险；设备型号与量程存在单位拆合（如 <code>0~0.1MPa</code> ↔ <code>0~100kPa</code>）及多台合证。</dd>
+            </div>
+            <div>
+              <dt>方案权衡（为何拒绝另一条路）</dt>
+              <dd>拒绝「入库同步全量跑 AI」与「AI 自动判错/造假告警」。改为首页秒扫 + 后台静默补全文不卡入库；AI 退位为<strong>紫灯扫不出含「见内页」多页扫描件时的视觉补扫救兵</strong>；绿灯支持单位拆合语义比对与多台合证精准校验；黄灯把静态档案差异折叠独立同步，严禁核销 L1 硬伤。</dd>
+            </div>
+            <div>
+              <dt>可验证证据</dt>
+              <dd>交互沙箱场景 7 可实操绿灯语义比对顺延活台账、黄灯 L1 硬伤锁死拦停及档案同步不解封、紫灯按需视觉补扫转人工核对。</dd>
+            </div>
+          </dl>
+          <div class="arch-card-foot">
+            <button class="button button-primary" type="button" data-scenario="triage">打开三灯分流沙箱</button>
+            <a class="text-link" href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/BUSINESS_FLOWS.md#triage-case" target="_blank" rel="noreferrer">业务细则 ↗</a>
+          </div>
+        </article>
+
+        <article class="arch-card" id="case-baseline">
+          <header class="arch-card-head">
+            <span class="arch-num tabular">CASE 02</span>
+            <span class="badge badge-warning">数据建模 · 审计追溯</span>
+          </header>
+          <h3>双层台账架构：年初只读底板 vs 现行活台账</h3>
+          <dl class="arch-triplet">
+            <div>
+              <dt>现场硬约束</dt>
+              <dd>年度计划与盘点要求随时回答「年初冻结了多少台、哪些设备年中新增、调拨或顺延」；而日常运营必须持续写入新证到期日、车间调拨与档案修正。</dd>
+            </div>
+            <div>
+              <dt>方案权衡（为何拒绝另一条路）</dt>
+              <dd>拒绝「单张台账表靠导出快照或软标记模拟年初底数」——快照极易滞后脱节，软标记会被批量编辑与证书同步误覆写。改为物理隔离只读底板表冻结年初底数，日常操作只写现行活台账；顶栏双轨切换、变动对比抽屉实时计算前后差值，双表独立导出并转义表格公式注入前缀。</dd>
+            </div>
+            <div>
+              <dt>可验证证据</dt>
+              <dd>交互沙箱场景 8 可验证新增设备、车间调拨及场景 7 绿灯证顺延写入活台账后，切回「年初原始底板（只读）」逐行不变、零编辑入口，且变动对比实时递增。</dd>
+            </div>
+          </dl>
+          <div class="arch-card-foot">
+            <button class="button button-primary" type="button" data-scenario="baseline">打开双层台账沙箱</button>
+            <a class="text-link" href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/BUSINESS_FLOWS.md#baseline-case" target="_blank" rel="noreferrer">建模说明 ↗</a>
+          </div>
+        </article>
+
+        <article class="arch-card" id="case-pwa">
+          <header class="arch-card-head">
+            <span class="arch-num tabular">CASE 03</span>
+            <span class="badge badge-success">多端协同 · 状态机</span>
+          </header>
+          <h3>四端协同与安卓 PWA 现场闭环</h3>
+          <dl class="arch-triplet">
+            <div>
+              <dt>现场硬约束</dt>
+              <dd>计量管理员、使用部门、第三方检测机构与领导层关注点完全不同；现场安卓 PWA 冷启动易白屏，长列表下证与分批取回交接极易丢上下文。</dd>
+            </div>
+            <div>
+              <dt>方案权衡（为何拒绝另一条路）</dt>
+              <dd>拒绝「一套全功能大后台强塞四类角色」。拆为管理后台（冷启免白屏 / 现场快查下证 /「先批次后明细」与三槽操作列）、使用部门钉钉极简入口、第三方检测机构免登录协同门户与领导只读看板（规则直出优先）；状态机串起预约期 → 开证期 → 异常跟进 → 证齐一键结案。</dd>
+            </div>
+            <div>
+              <dt>可验证证据</dt>
+              <dd>完整保留原 6 场景交互模拟（周报检、计划外收件、在检跟进、双路径取回、连续复核、审计闭环），桌面/平板/手机 390px 零横向溢出可操作。</dd>
+            </div>
+          </dl>
+          <div class="arch-card-foot">
+            <button class="button button-secondary" type="button" data-scenario="returns">体验双路径取回</button>
+            <button class="button button-secondary" type="button" data-scenario="weekly">体验周报检</button>
+          </div>
+        </article>
+
+        <article class="arch-card" id="case-defense">
+          <header class="arch-card-head">
+            <span class="arch-num tabular">CASE 04</span>
+            <span class="badge badge-neutral">工程质量 · 自动化守卫</span>
+          </header>
+          <h3>可验证工程防线与「不靠玩具 Mock」纪律</h3>
+          <dl class="arch-triplet">
+            <div>
+              <dt>现场硬约束</dt>
+              <dd>全理想 Mock 数据常掩盖真实生产崩溃：N+1 相关子查询拖垮列表、裸原生下拉箭头撞文字、中文 <code>break-all</code> 劈字折行、以及歪斜拍照/加密表格/多页混合 PDF 解析异常。</dd>
+            </div>
+            <div>
+              <dt>方案权衡（为何拒绝另一条路）</dt>
+              <dd>拒绝「只测 happy path 替身对象与口头自查」。给 MariaDB 设查询预算与零相关子查询约束；CI 挂载静态 UI 防呆守护，硬拦裸 <code>&lt;select&gt;</code>、中文 <code>break-all</code>、<code>window.confirm</code> 与 1 字操作钮；隔离沙箱使用脱敏脏样本（旋转无 EXIF 照片、加密表格、多页混合 PDF）跑黄金全生命周期演练。</dd>
+            </div>
+            <div>
+              <dt>可验证证据</dt>
+              <dd>本公开仓自身零运行时依赖、全站清零裸原生控件、PHP 领域测试 + Node 8 场景状态测试 + 三视口 Chromium E2E + 静态公开边界与敏感词扫描。</dd>
+            </div>
+          </dl>
+          <div class="arch-card-foot">
+            <a class="button button-secondary" href="#evidence">查看规则→测试映射</a>
+            <a class="text-link" href="https://github.com/MrPerfume/measurement-portfolio/actions/workflows/verify.yml" target="_blank" rel="noreferrer">CI 记录 ↗</a>
+          </div>
+        </article>
       </div>
-      <div class="contribution">
-        <div><strong>需求梳理</strong><p>从送检、交接和证书复核中整理现场问题，明确角色分工。</p></div>
-        <div><strong>流程设计</strong><p>分别记录排期、实物去向和证书结果，明确每一步的处理条件。</p></div>
-        <div><strong>验收验证</strong><p>通过合成案例和现有测试，检查数量、状态与操作记录是否一致。</p></div>
+
+      <div class="branch-rail" aria-label="8 场景快捷跳转">
+        <div>
+          <span>现场协同</span>
+          <button type="button" data-scenario="weekly">周报检</button>
+          <small>冻结范围 · 改期留史 · 分次到场</small>
+        </div>
+        <div>
+          <span>实物外送</span>
+          <button type="button" data-scenario="intake">计划外收件</button>
+          <button type="button" data-scenario="lab">在检跟进</button>
+          <button type="button" data-scenario="returns">取回与领取</button>
+        </div>
+        <div>
+          <span>共同闭环</span>
+          <button type="button" data-scenario="certificate">连续复核</button>
+          <button type="button" data-scenario="audit">审计闭环</button>
+        </div>
+        <div class="rail-highlight">
+          <span>12 月亮点</span>
+          <button type="button" data-scenario="triage">三灯分流</button>
+          <button type="button" data-scenario="baseline">双层台账</button>
+          <small>跨场景联动至审计检索</small>
+        </div>
       </div>
     </section>
 
+    <!-- 3. 交互演示工作台（原 6 场景 + 新增 2 场景 = 8 场景） -->
     <section class="demo-section" id="demo" aria-labelledby="demo-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Interactive case</p>
-          <h2 id="demo-title" tabindex="-1">亲手走一遍脱敏业务闭环</h2>
+          <p class="eyebrow">Interactive sandbox · 8 scenarios</p>
+          <h2 id="demo-title" tabindex="-1">8 场景交互沙箱</h2>
         </div>
-        <p>演示使用合成数据，只改变当前页面内存；刷新可恢复，不读取真实数据或发送消息。</p>
+        <p>完整兼容原 6 场景与 3 视角；新增三灯分流与双层台账跨场景联动，刷新即恢复初始内存态。</p>
       </div>
 
-      <p class="demo-reference"><span class="demo-badge">脱敏演示数据 · Demo Data</span> <span class="prototype-label">静态交互原型</span></p>
       <div class="demo-guide">
-        <p>推荐先体验：分批取回 → 查看剩余在检数量 → 查看审计记录。</p>
-        <button class="button button-secondary" type="button" data-scenario="returns">从分批取回开始</button>
+        <p>推荐联动路线：在<strong>三灯分流</strong>点绿灯「一键更新活台账」 → 查看<strong>双层台账</strong>底板只读与变动对比 → 到<strong>审计闭环</strong>检索事件。</p>
+        <div class="demo-guide-actions">
+          <button class="button button-primary" type="button" data-scenario="triage">从三灯分流开始</button>
+          <button class="button button-secondary" type="button" data-scenario="returns">从分批取回开始</button>
+        </div>
       </div>
+
       <div class="role-switcher" aria-label="切换观察视角">
         <span>观察视角</span>
         <div id="role-buttons" class="segmented-control"></div>
@@ -148,7 +272,7 @@
         <aside class="demo-sidebar" aria-label="演示场景">
           <div class="sidebar-head">
             <span class="sidebar-logo" aria-hidden="true">量</span>
-            <span><strong>计量协同台</strong><small>DEMO WORKSPACE</small></span>
+            <span><strong>计量协同台</strong><small>SANDBOX V2</small></span>
           </div>
           <nav id="scenario-nav"></nav>
           <div class="sidebar-note">
@@ -165,7 +289,7 @@
             </div>
             <div class="workspace-meta">
               <span><i class="status-dot"></i> 规则在线</span>
-              <span id="event-count">1 条事件</span>
+              <span id="event-count" class="tabular">1 条事件</span>
             </div>
           </div>
           <div id="notice-region" class="feedback is-empty" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -173,118 +297,198 @@
           <noscript><p class="noscript-message">交互演示需要启用 JavaScript；工程文档与截图画廊仍可直接阅读。</p></noscript>
         </div>
       </div>
-
-      <p class="demo-boundary">完整系统范围：撤销、返工、跨周补充单、真实签名链接、身份鉴权与并发数据库不在本原型中模拟；这里只验证合成状态下的业务判断。</p>
     </section>
 
-    <section class="evidence-section" id="recent-practice" aria-labelledby="recent-practice-title">
-      <section class="recent-practice" aria-labelledby="recent-practice-title">
-        <div class="section-heading">
-          <div><p class="eyebrow">More metrology practice</p><h2 id="recent-practice-title">更多计量业务实践</h2></div>
-          <p>业务记录截至 2026-10-25 · 排期协同、记录关联与证书核对，交付阶段见各项说明</p>
-        </div>
-        <div class="practice-grid">
-          <article>
-            <span class="case-tag">排期与移动端协同</span>
-            <h3>检测单位排期与分组清单</h3>
-            <p><strong>现场问题</strong> 人员、日期与设备清单反复调整，手机上难以分清本次安排、历史版本和实际执行进度。</p>
-            <p><strong>业务判断</strong> 检测单位确认人员与日期，管理员按计划组编排；发布冻结版本，改期保留历史，分批执行沿用原链路。手机优先显示日程、组内数量与可展开清单。</p>
-            <p class="practice-limit"><strong>验证与限制</strong> 基础排期已有测试站桌面与模拟手机代表场景验收；10 月下旬继续完善按计划组协同和部门入口。既有验收不代替新增功能逐项检查，也不证明真机、钉钉或真实消息送达。</p>
-          </article>
-          <article>
-            <span class="case-tag">来源记录与主数据</span>
-            <h3>原始检测记录与车间台账分开</h3>
-            <p><strong>现场问题</strong> 检测方提供的历史记录不一定已经属于当前台账；直接混入，容易把来源、设备身份和实际送检轮次连错。</p>
-            <p><strong>业务判断</strong> 分别保留原始检测记录、车间台账和送检轮次，通过设备关联追溯；看到来源记录，不自动认定设备已纳入台账或完成送检。</p>
-            <p class="practice-limit"><strong>当前进展</strong> 相关改造已合入并在测试站交付。这里说明数据建模与核对方法，不公开原始记录，不用代码或测试样本数量推断实际设备覆盖。</p>
-          </article>
-          <article>
-            <span class="case-tag">识别辅助与人工核对</span>
-            <h3>证书识别后，先看差异再确认</h3>
-            <p><strong>现场问题</strong> PDF／OCR 提取可能漏项或识别错误，证书字段与现有台账也可能不同；识别完成不能直接等同于核对完成。</p>
-            <p><strong>业务判断</strong> 先提取并核对身份、日期，再预览台账差异，由人工确认；执行时复查权限和并发变化，符合条件才允许撤回。未识别或冲突项保留待办。</p>
-            <p class="practice-limit"><strong>当前进展</strong> 证书识别、登记与台账核对迭代于 10 月 25 日整合交付测试站。OCR 仍有人工余项；本站不运行真实识别或改写台账，也不声称零错误、全自动审核或正式 CSV 验证。</p>
-          </article>
-        </div>
-      </section>
-    </section>
-
+    <!-- 4. 工程证据与新版视觉画廊 -->
     <section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Visible evidence</p>
-          <h2 id="evidence-title" tabindex="-1">这些判断，如何被验证</h2>
+          <p class="eyebrow">Verifiable evidence</p>
+          <h2 id="evidence-title" tabindex="-1">工程证据与视觉画廊</h2>
         </div>
-        <p>先看规则对应的测试与限制，再查看完整系统的合成界面。</p>
+        <p>规则→测试映射、交互原型截图、隔离后台 6 图及历史性能对照。</p>
       </div>
 
-      <p class="demo-boundary">版本记录：2026-10-25 · 同步部门协同、来源记录与证书核对实践。<a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/ENGINEERING_EVIDENCE.md#当前发布记录" target="_blank" rel="noreferrer">当前发布记录</a>列出本次检查与实际发布状态；六场景交互和合成数据沿用 10 月 11 日版本，<a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/INTERACTION_QA.md#mobile-feedback-20261011" target="_blank" rel="noreferrer">历史公开验证</a>为 20 项 PHP／57 个断言、46 项 Node、48 项 Chromium。公开原型测试不证明完整系统的真实识别、权限或数据库流程。</p>
       <div class="evidence-links">
-        <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noreferrer"><span>工程证据</span><strong>业务判断 → 验收依据 → 覆盖边界 <b aria-hidden="true">↗</b></strong></a>
-        <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/BUSINESS_FLOWS.md" target="_blank" rel="noreferrer"><span>业务流程</span><strong>从设备台账到审计闭环 <b aria-hidden="true">↗</b></strong></a>
-        <a href="https://github.com/MrPerfume/measurement-portfolio/actions/workflows/verify.yml" target="_blank" rel="noreferrer"><span>持续验证</span><strong>PHP、Node 与浏览器实际结果 <b aria-hidden="true">↗</b></strong></a>
-      </div>
-      <p class="demo-boundary">以下六张为后台隔离环境的合成截图，不是上方交互原型截图；不代表生产数据或完整系统全面验收。</p>
-
-      <div class="gallery">
-        <figure class="gallery-featured">
-          <a href="assets/screenshots/01-system-overview.png" target="_blank" rel="noreferrer">
-            <img src="assets/screenshots/01-system-overview.png" alt="计量管理系统整体概览，显示设备、排检、证书和异常分析入口" width="1600" height="900" loading="lazy">
-          </a>
-          <figcaption><strong>统一管理概览</strong><span>从管理问题进入台账、质量、证书和消息协同，不是单一 CRUD 菜单。</span></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/screenshots/02-instrument-lifecycle.png" target="_blank" rel="noreferrer">
-            <img src="assets/screenshots/02-instrument-lifecycle.png" alt="单台设备全生命周期时间线" width="1600" height="900" loading="lazy">
-          </a>
-          <figcaption><strong>设备全生命周期</strong><span>建档、位置、校验、证书和异常被组织成一条可追溯事实链。</span></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/screenshots/03-calibration-plan.png" target="_blank" rel="noreferrer">
-            <img src="assets/screenshots/03-calibration-plan.png" alt="排检计划、完成进度与逾期风险" width="1600" height="900" loading="lazy">
-          </a>
-          <figcaption><strong>排检计划监督</strong><span>计划、逾期风险和下一处理动作出现在同一管理视图。</span></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/screenshots/04-certificate-review.png" target="_blank" rel="noreferrer">
-            <img src="assets/screenshots/04-certificate-review.png" alt="证书结构化解析、候选匹配和冲突复核" width="1600" height="900" loading="lazy">
-          </a>
-          <figcaption><strong>证书智能复核</strong><span>系统给出分数、依据和冲突，高分也不能绕过关键字段守卫。</span></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/screenshots/05-submission-collaboration.png" target="_blank" rel="noreferrer">
-            <img src="assets/screenshots/05-submission-collaboration.png" alt="送检、回件和跨角色工作台" width="1600" height="900" loading="lazy">
-          </a>
-          <figcaption><strong>送检跨角色协同</strong><span>车间交接、检测方在检、回件领取与下一动作连续呈现。</span></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/screenshots/06-quality-governance.png" target="_blank" rel="noreferrer">
-            <img src="assets/screenshots/06-quality-governance.png" alt="异常、责任、截止时间与复扫治理列表" width="1600" height="900" loading="lazy">
-          </a>
-          <figcaption><strong>异常与质量治理</strong><span>发现、分派、重开、复扫与关闭形成可审计治理闭环。</span></figcaption>
-        </figure>
+        <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noreferrer"><span>工程证据</span><strong>规则 → 测试 → 边界说明 <b aria-hidden="true">↗</b></strong></a>
+        <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/BUSINESS_FLOWS.md" target="_blank" rel="noreferrer"><span>业务流程</span><strong>8 场景与 12 月架构细节 <b aria-hidden="true">↗</b></strong></a>
+        <a href="https://github.com/MrPerfume/measurement-portfolio/actions/workflows/verify.yml" target="_blank" rel="noreferrer"><span>持续验证</span><strong>PHP、Node 与 Chromium <b aria-hidden="true">↗</b></strong></a>
       </div>
 
-    </section>
+      <div class="mapping-panel">
+        <div class="mapping-head">
+          <h3>规则 → 测试映射表</h3>
+          <span class="badge badge-neutral">公开可执行 + 私有隔离边界分列</span>
+        </div>
+        <div class="responsive-table">
+          <table class="dense-table">
+            <thead>
+              <tr><th>业务规则 / 工程防线</th><th>实现位置</th><th>验证方式</th><th>边界说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>三灯分流与硬伤解耦</strong></td>
+                <td class="code-text">site/domain/triage.mjs</td>
+                <td>Node 单测 + 三视口 E2E</td>
+                <td>绿灯联动活台账且幂等；黄灯档案同步绝不核销 L1 硬伤；紫灯停在人工核对态</td>
+              </tr>
+              <tr>
+                <td><strong>双层台账与底板冻结</strong></td>
+                <td class="code-text">site/domain/baseline.mjs</td>
+                <td>Node 单测 + 三视口 E2E</td>
+                <td>只读底板逐行不可变；新增/调拨/顺延实时计算差值并写入审计</td>
+              </tr>
+              <tr>
+                <td><strong>原 6 场景状态机与幂等</strong></td>
+                <td class="code-text">src/ · site/domain/</td>
+                <td>20 项 PHP + Node 回归 + E2E</td>
+                <td>预约/到场/实物/结果/证书独立推进；操作键规范化防重放冲突</td>
+              </tr>
+              <tr>
+                <td><strong>UI 排版与控件契约守护</strong></td>
+                <td class="code-text">select-control.mjs · verify.sh</td>
+                <td>静态扫描 + 三视口 E2E</td>
+                <td>全站零裸 <code>&lt;select&gt;</code>/<code>&lt;details&gt;</code>/原生弹窗，零中文 <code>break-all</code>，1440/768/390 零溢出</td>
+              </tr>
+              <tr>
+                <td><strong>脏样本隔离演练</strong></td>
+                <td>私有隔离测试沙箱</td>
+                <td>旋转无 EXIF 照片 / 加密表格 / 多页混合 PDF</td>
+                <td>项目级质量纪律记录；公开仓不收录真实证书、样本或内部日志</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-      <article class="performance-case evidence-section">
-        <div><p class="eyebrow">Measured, with boundaries</p><h3>一次可解释的证书页性能优化</h3><p>定位到行菜单重复计算，优化局部渲染，同时保留原有权限判断。</p></div>
-        <div><strong>584.23 <span>→</span> 430.38 <small>ms</small></strong><p>应用处理中位数改善约 26.3%</p></div>
+      <div class="gallery-block">
+        <div class="gallery-head">
+          <h3>交互原型案例图</h3>
+          <span class="badge badge-info">本公开站点合成数据截图 · 1440×1000</span>
+        </div>
+        <div class="case-shots-grid">
+          <figure>
+            <a class="case-screenshot" href="assets/cases/01-weekly.png" target="_blank" rel="noreferrer">
+              <img src="assets/cases/01-weekly.png" alt="交互原型：周单冻结范围、正式预约及分次到场统计" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><strong>周报检与分次到场</strong><span>预约版本保留与分批实际到场核对</span></figcaption>
+          </figure>
+          <figure>
+            <a class="case-screenshot" href="assets/cases/02-returns.png" target="_blank" rel="noreferrer">
+              <img src="assets/cases/02-returns.png" alt="交互原型：混合去向数量与取回、领取任务入口" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><strong>双路径取回与直领</strong><span>计量室待领取与部门直领分别留痕</span></figcaption>
+          </figure>
+          <figure>
+            <a class="case-screenshot" href="assets/cases/03-review.png" target="_blank" rel="noreferrer">
+              <img src="assets/cases/03-review.png" alt="交互原型：连续证书队列、候选依据与人工复核工作区" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><strong>连续证书复核</strong><span>匹配建议、关联确认与人工复核分离</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-block">
+        <div class="gallery-head">
+          <h3>隔离后台合成界面画廊</h3>
+          <span class="badge badge-warning">隔离环境合成截图 · 1600×900</span>
+        </div>
+        <div class="gallery">
+          <figure class="gallery-featured">
+            <a href="assets/screenshots/01-system-overview.png" target="_blank" rel="noreferrer">
+              <img src="assets/screenshots/01-system-overview.png" alt="计量管理系统统一管理概览，展示台账、排检、证书与协同入口" width="1600" height="900" loading="lazy">
+            </a>
+            <figcaption><strong>统一管理概览</strong><span>从管理问题进入台账、排检、证书分流与跨角色协同工作台。</span></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/screenshots/02-instrument-lifecycle.png" target="_blank" rel="noreferrer">
+              <img src="assets/screenshots/02-instrument-lifecycle.png" alt="双层台账与年初底板对比视图，展示现行活台账与只读底板差异" width="1600" height="900" loading="lazy">
+            </a>
+            <figcaption><strong>双层台账与年初底板对比</strong><span>物理隔离年初只读底板与现行活台账，支持双轨切换与变动对比。</span></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/screenshots/03-calibration-plan.png" target="_blank" rel="noreferrer">
+              <img src="assets/screenshots/03-calibration-plan.png" alt="排检计划与 12 个月到期负荷监督视图" width="1600" height="900" loading="lazy">
+            </a>
+            <figcaption><strong>排检计划与 12 个月到期负荷</strong><span>计划分布、月度到期负荷、逾期风险与下一处理动作同屏呈现。</span></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/screenshots/04-certificate-review.png" target="_blank" rel="noreferrer">
+              <img src="assets/screenshots/04-certificate-review.png" alt="证书三灯分流与复核工作台，展示绿黄紫分流、硬伤拦截与复核依据" width="1600" height="900" loading="lazy">
+            </a>
+            <figcaption><strong>证书三灯分流与复核工作台</strong><span>两段极速扫证、硬伤与档案解耦、按需视觉兜底，高分不绕过 L1 守卫。</span></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/screenshots/05-submission-collaboration.png" target="_blank" rel="noreferrer">
+              <img src="assets/screenshots/05-submission-collaboration.png" alt="送检先批次后明细与三槽操作列协同工作台" width="1600" height="900" loading="lazy">
+            </a>
+            <figcaption><strong>送检先批次后明细与三槽操作列</strong><span>按批次组织送检进度与明细展开，固定三槽操作列降低误触与长列表负担。</span></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/screenshots/06-quality-governance.png" target="_blank" rel="noreferrer">
+              <img src="assets/screenshots/06-quality-governance.png" alt="现场异常闭环跟进与质量治理列表" width="1600" height="900" loading="lazy">
+            </a>
+            <figcaption><strong>现场异常闭环跟进</strong><span>发现、分派、截止跟进、复核与关闭形成可审计治理闭环。</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <article class="performance-case">
+        <div>
+          <p class="eyebrow">Measured, with boundaries</p>
+          <h3>一次可解释的证书页性能优化</h3>
+          <p>定位到行菜单重复计算，优化局部渲染，同时保留原有权限判断。</p>
+        </div>
+        <div>
+          <strong class="tabular">584.23 <span>→</span> 430.38 <small>ms</small></strong>
+          <p>应用处理中位数改善约 26.3%</p>
+        </div>
         <p class="performance-note">私有系统 2026-09-05 本地同环境对照，首轮单列、后五次预热样本取中位数；证书列表实际 20 行。公开不可复现的历史自述，不是生产收益、INP、P95 或 SLA，也不包含 OCR 和真实 PDF 解析。</p>
       </article>
+    </section>
 
-    <section class="closing" aria-labelledby="closing-title">
-      <p class="eyebrow">Next role</p>
-      <h2 id="closing-title">继续推进计量业务与系统实施。</h2>
-      <p>关注工业软件实施、设备与质量数字化管理岗位。以计量业务理解为起点，继续承担需求梳理、流程设计、验收验证与交付协作。</p>
-      <a class="button button-primary" href="https://github.com/MrPerfume" target="_blank" rel="noreferrer">通过 GitHub 了解我 <span aria-hidden="true">↗</span></a>
+    <!-- 5. 简洁收尾与公开边界区 -->
+    <section class="boundary-section" id="boundary" aria-labelledby="boundary-title">
+      <div class="boundary-card">
+        <div>
+          <p class="eyebrow">Publication boundary</p>
+          <h2 id="boundary-title" tabindex="-1">公开边界与许可说明</h2>
+          <p>本站是工业计量数字化系统的公开重新建模与工程演示：全部交互数据均为人工合成，运行于浏览器内存，严格遵循 CSP <code>connect-src 'none'</code> 与 <code>form-action 'none'</code>，无后端接口、无 Cookie、无本地存储、无真实公司/人员/证书样本。</p>
+        </div>
+        <div class="boundary-links">
+          <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/PUBLICATION_BOUNDARY.md" target="_blank" rel="noreferrer">公开边界全文 ↗</a>
+          <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/SECURITY_AUDIT.md" target="_blank" rel="noreferrer">安全与隐私核查 ↗</a>
+          <a href="https://github.com/MrPerfume/measurement-portfolio/blob/main/docs/LICENSE_AND_DATA_BOUNDARY.md" target="_blank" rel="noreferrer">评估许可说明 ↗</a>
+          <a href="https://github.com/MrPerfume/measurement-portfolio" target="_blank" rel="noreferrer">公开仓库源码 ↗</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Measurement Portfolio · Sanitized Public Demo</span>
-    <span>无真实业务数据 · 无外部请求 · 无持久化</span>
+    <span>Measurement Portfolio · 纯静态合成演示 · 无真实业务数据、无外呼、无持久化 · 仅供查看与技术评估（非开源许可）</span>
+    <a href="#boundary">公开边界</a>
   </footer>
+
+  <dialog id="boundary-dialog" class="boundary-dialog" aria-labelledby="boundary-dialog-title">
+    <div class="boundary-dialog-inner">
+      <div class="boundary-dialog-head">
+        <span class="badge badge-warning">纯静态合成演示</span>
+        <button type="button" class="dialog-close" data-close-boundary aria-label="关闭说明">关闭</button>
+      </div>
+      <h3 id="boundary-dialog-title">站点运行边界说明</h3>
+      <ul class="boundary-list">
+        <li><strong>纯合成数据</strong>：所有编号、车间、设备、证书与时间均为构造样本（固定参考时刻 <code>2026-09-07 17:00</code>），刷新即重置。</li>
+        <li><strong>零外呼与零存储</strong>：CSP 禁用全部网络请求与表单外发，无 Cookie、无 <code>localStorage</code>、无 <code>sessionStorage</code>。</li>
+        <li><strong>角色仅为模拟</strong>：管理员 / 检测方 / 管理者用于演示分工守卫，不是生产身份鉴权或权限矩阵。</li>
+        <li><strong>证据分层记录</strong>：公开 PHP/Node/Chromium 测试可复现；私有系统实践与性能对照均为脱敏摘要，不代表生产收益或合规认证。</li>
+      </ul>
+      <div class="boundary-dialog-foot">
+        <a class="button button-primary" href="#boundary" data-close-boundary>查看完整公开边界</a>
+        <button type="button" class="button button-secondary" data-close-boundary>返回页面</button>
+      </div>
+    </div>
+  </dialog>
 
   <template id="demo-data">__DEMO_DATA__</template>
   <script type="module" src="app.mjs"></script>

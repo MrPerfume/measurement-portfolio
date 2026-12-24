@@ -312,5 +312,93 @@ test('重置与刷新恢复完整数据；输入数据和旧状态不可变', ()
   assert.deepEqual(ok(after, 'reset').objects, original.objects);
   assert.deepEqual(ok(after, 'reset').operations, {});
   assert.deepEqual(ok(after, 'reset').ui.forms, {});
-  assert.equal(data.meta.version, '1.1.0');
+  assert.equal(data.meta.version, '2.0.0');
+});
+
+test('场景 7 绿灯秒扫联动场景 8 活台账到期顺延与审计闭环，幂等防重且不动底板', () => {
+  const before = initial();
+  const frozenSnapshot = structuredClone(before.baseline.frozen);
+  let state = ok(before, 'applyGreenTriage', { sampleId: 'DEMO-TRIAGE-GREEN-01' });
+  const device = state.baseline.live.find((item) => item.id === 'DEMO-BASE-001');
+  assert.equal(device.validUntil, '2027-09-06');
+  assert.equal(device.lastCertId, 'DEMO-ZS-2026-101');
+  assert.deepEqual(state.baseline.frozen, frozenSnapshot);
+  assert.equal(state.events.length, before.events.length + 1);
+  assert.equal(state.events.at(-1).type, 'triage.green_synced');
+  const eventCount = state.events.length;
+  // 幂等防重：再次点击不重复增加审计事件
+  state = ok(state, 'applyGreenTriage', { sampleId: 'DEMO-TRIAGE-GREEN-01' });
+  assert.equal(state.events.length, eventCount);
+  assert.deepEqual(state.baseline.frozen, frozenSnapshot);
+});
+
+test('场景 7 黄灯 L1 硬伤拦截，独立同步静态档案后仍严格不可核销硬伤', () => {
+  const before = initial();
+  const frozenSnapshot = structuredClone(before.baseline.frozen);
+  // 同步前直出被拦截
+  const blockedBefore = act(before, 'attemptAmberDirectSync', { sampleId: 'DEMO-TRIAGE-AMBER-01' });
+  assert.equal(blockedBefore.notice.tone, 'danger');
+  assert.match(blockedBefore.notice.message, /抬头开串/);
+  assert.match(blockedBefore.notice.message, /标准器超期/);
+  assert.deepEqual(blockedBefore.baseline, before.baseline);
+  assert.deepEqual(blockedBefore.events, before.events);
+
+  // 独立同步静态档案仅更新位置与厂家，不改有效期、不核销硬伤
+  let state = ok(before, 'syncAmberArchive', { sampleId: 'DEMO-TRIAGE-AMBER-01' });
+  const device = state.baseline.live.find((item) => item.id === 'DEMO-BASE-002');
+  assert.equal(device.location, '锅炉房控制柜');
+  assert.equal(device.manufacturer, '演示精密仪表');
+  assert.equal(device.validUntil, '2026-10-15');
+  assert.deepEqual(state.baseline.frozen, frozenSnapshot);
+  assert.equal(state.events.at(-1).type, 'triage.archive_synced');
+
+  // 同步静态档案后再次尝试直出，仍严格拦截
+  const blockedAfter = act(state, 'attemptAmberDirectSync', { sampleId: 'DEMO-TRIAGE-AMBER-01' });
+  assert.equal(blockedAfter.notice.tone, 'danger');
+  assert.match(blockedAfter.notice.message, /静态档案同步不核销 L1 硬伤/);
+  assert.equal(state.triage.samples.find((s) => s.id === 'DEMO-TRIAGE-AMBER-01').status, 'blocked');
+});
+
+test('场景 7 紫灯 AI 视觉补扫提取内页字段并转人工核对，不自动入账', () => {
+  const before = initial();
+  let state = ok(before, 'runPurpleVisionScan', { sampleId: 'DEMO-TRIAGE-PURPLE-01' });
+  const purple = state.triage.samples.find((item) => item.id === 'DEMO-TRIAGE-PURPLE-01');
+  assert.equal(purple.status, 'manual_review');
+  assert.equal(purple.certNumber, 'DEMO-ZS-INNER-308');
+  assert.equal(purple.calibratedOn, '2026-09-05');
+  assert.deepEqual(state.baseline.live, before.baseline.live);
+  assert.deepEqual(state.baseline.frozen, before.baseline.frozen);
+  assert.equal(state.events.at(-1).type, 'triage.vision_extracted');
+  const count = state.events.length;
+  state = ok(state, 'runPurpleVisionScan', { sampleId: 'DEMO-TRIAGE-PURPLE-01' });
+  assert.equal(state.events.length, count);
+});
+
+test('场景 8 双层台账：调拨与新增仅写活台账，年初底板逐行冻结不变', () => {
+  const before = initial();
+  const frozenSnapshot = structuredClone(before.baseline.frozen);
+  let state = ok(before, 'transferBaselineDevice', { deviceId: 'DEMO-BASE-004', workshop: '演示车间二' });
+  state = ok(state, 'addBaselineDevice', {
+    name: '数字微压计',
+    model: 'DM-50',
+    range: '0~50kPa',
+    workshop: '演示化验室',
+    validUntil: '2027-06-30',
+  });
+  state = ok(state, 'applyGreenTriage', { sampleId: 'DEMO-TRIAGE-GREEN-01' });
+  assert.equal(state.baseline.live.length, 5);
+  assert.equal(state.baseline.live.find((d) => d.id === 'DEMO-BASE-004').workshop, '演示车间二');
+  assert.equal(state.baseline.live.find((d) => d.id === 'DEMO-BASE-001').validUntil, '2027-09-06');
+  assert.deepEqual(state.baseline.frozen, frozenSnapshot);
+  assert.equal(state.events.slice(-3).map((e) => e.type).join(','), 'baseline.transferred,baseline.added,triage.green_synced');
+});
+
+test('场景 7/8 角色守卫与非法参数拒绝', () => {
+  let state = ok(initial(), 'setRole', { role: 'manager' });
+  denied(state, 'applyGreenTriage', { sampleId: 'DEMO-TRIAGE-GREEN-01' });
+  denied(state, 'syncAmberArchive', { sampleId: 'DEMO-TRIAGE-AMBER-01' });
+  denied(state, 'runPurpleVisionScan', { sampleId: 'DEMO-TRIAGE-PURPLE-01' });
+  denied(state, 'transferBaselineDevice', { deviceId: 'DEMO-BASE-001', workshop: '演示车间二' });
+  denied(state, 'addBaselineDevice', { name: '测试表', model: 'T-1', range: '0~10', workshop: '演示车间一', validUntil: '2027-01-01' });
+  denied(initial(), 'setScenario', { scenario: '<script>alert(1)</script>' });
 });

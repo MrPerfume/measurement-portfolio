@@ -1,8 +1,8 @@
 {
   "meta": {
-    "label": "脱敏演示数据 · Demo Data",
+    "label": "纯静态合成演示 · Demo Data",
     "prototype": "静态交互原型",
-    "version": "1.1.0",
+    "version": "2.0.0",
     "referenceDate": "2026-09-07",
     "referenceAt": "2026-09-07T17:00:00+08:00"
   },
@@ -10,7 +10,7 @@
     {
       "id": "metrology",
       "label": "计量管理员",
-      "description": "确认预约、实物交接与证书结果；切换角色不丢失当前对象。"
+      "description": "确认预约、实物交接、三灯分流与双层活台账操作；切换角色保留当前对象与草稿。"
     },
     {
       "id": "lab",
@@ -20,7 +20,7 @@
     {
       "id": "manager",
       "label": "管理者",
-      "description": "只读查看进度、异常与审计。全部内容都是公开的合成数据。"
+      "description": "只读查看进度、分流拦截、双层底板对比与审计。全部内容都是公开的合成数据。"
     }
   ],
   "scenarios": [
@@ -59,6 +59,18 @@
       "label": "审计闭环",
       "group": "共同闭环",
       "kicker": "实物、结果、证据各有依据"
+    },
+    {
+      "id": "triage",
+      "label": "三灯分流",
+      "group": "12 月架构亮点",
+      "kicker": "极速扫证、硬伤解耦与 AI 按需补扫"
+    },
+    {
+      "id": "baseline",
+      "label": "双层台账",
+      "group": "12 月架构亮点",
+      "kicker": "年初只读底板与现行活台账物理隔离"
     }
   ],
   "intake": {
@@ -176,13 +188,162 @@
       "kind": "missing"
     }
   ],
+  "triage": {
+    "samples": [
+      {
+        "id": "DEMO-TRIAGE-GREEN-01",
+        "lane": "green",
+        "targetId": "DEMO-BASE-001",
+        "deviceName": "数字压力表",
+        "certNumber": "DEMO-ZS-2026-101",
+        "status": "ready",
+        "ledgerModel": "DP-100",
+        "certModel": "DP-100（拆合一致）",
+        "ledgerRange": "0~0.1MPa",
+        "certRange": "0~100kPa",
+        "semanticMatch": "量程单位等价（0.1MPa = 100kPa）",
+        "batchRule": "单台唯一匹配（多台合证校验通过）",
+        "calibratedOn": "2026-09-06",
+        "nextValidUntil": "2027-09-06",
+        "resultLabel": "合格",
+        "hardDefects": [],
+        "archiveDiff": null,
+        "visionState": null
+      },
+      {
+        "id": "DEMO-TRIAGE-AMBER-01",
+        "lane": "amber",
+        "targetId": "DEMO-BASE-002",
+        "deviceName": "温度变送器",
+        "certNumber": "DEMO-ZS-2026-204",
+        "status": "blocked",
+        "ledgerModel": "TT-20",
+        "certModel": "TT-20",
+        "ledgerRange": "0~150℃",
+        "certRange": "0~150℃",
+        "semanticMatch": "型号量程一致，但触发 L1 硬伤拦停",
+        "calibratedOn": "2026-09-04",
+        "nextValidUntil": null,
+        "resultLabel": "结论待核（硬伤锁死）",
+        "hardDefects": [
+          "委托方抬头开串：证书抬头「演示乙厂区」≠ 台账归属「演示甲厂区」",
+          "标准器超期：溯源标准器有效期 2026-08-20 早于校验日 2026-09-04"
+        ],
+        "archiveDiff": {
+          "synced": false,
+          "fields": [
+            {
+              "field": "安装位置",
+              "before": "锅炉房二层",
+              "after": "锅炉房控制柜"
+            },
+            {
+              "field": "铭牌厂家",
+              "before": "演示仪表厂（旧）",
+              "after": "演示精密仪表"
+            }
+          ]
+        },
+        "visionState": null
+      },
+      {
+        "id": "DEMO-TRIAGE-PURPLE-01",
+        "lane": "purple",
+        "targetId": "DEMO-BASE-003",
+        "deviceName": "精密电导率仪",
+        "certNumber": "封面无文字层",
+        "status": "needs_vision",
+        "ledgerModel": "EC-500",
+        "certModel": "待补扫（见内页）",
+        "ledgerRange": "0~200mS/cm",
+        "certRange": "待补扫（见内页）",
+        "semanticMatch": "首页极速文本扫不出 · 触发按需视觉补扫",
+        "calibratedOn": "待补扫",
+        "nextValidUntil": null,
+        "resultLabel": "待 AI 视觉提取内页",
+        "hardDefects": [],
+        "archiveDiff": null,
+        "visionState": {
+          "pageNote": "PDF 共 2 页 · 第 1 页无文字层，标注「测量结果见内页」",
+          "extracted": {
+            "certNumber": "DEMO-ZS-INNER-308",
+            "model": "EC-500",
+            "range": "0~200mS/cm",
+            "calibratedOn": "2026-09-05",
+            "resultLabel": "合格（第 2 页附表）",
+            "note": "AI 视觉已提取内页关键字段，未自动入账；请人工核对签章与标准器有效期。"
+          }
+        }
+      }
+    ]
+  },
+  "baseline": {
+    "frozenDate": "2026-01-01",
+    "workshops": [
+      "演示车间一",
+      "演示车间二",
+      "演示化验室",
+      "演示质检室",
+      "演示备用库"
+    ],
+    "devices": [
+      {
+        "id": "DEMO-BASE-001",
+        "name": "数字压力表",
+        "model": "DP-100",
+        "range": "0~0.1MPa",
+        "workshop": "演示车间一",
+        "location": "主管道测点 A",
+        "manufacturer": "演示压力仪表厂",
+        "validUntil": "2026-09-30",
+        "status": "在用",
+        "lastCertId": "DEMO-ZS-2025-018"
+      },
+      {
+        "id": "DEMO-BASE-002",
+        "name": "温度变送器",
+        "model": "TT-20",
+        "range": "0~150℃",
+        "workshop": "演示车间一",
+        "location": "锅炉房二层",
+        "manufacturer": "演示仪表厂（旧）",
+        "validUntil": "2026-10-15",
+        "status": "在用",
+        "lastCertId": "DEMO-ZS-2025-042"
+      },
+      {
+        "id": "DEMO-BASE-003",
+        "name": "精密电导率仪",
+        "model": "EC-500",
+        "range": "0~200mS/cm",
+        "workshop": "演示化验室",
+        "location": "分析台 3 号位",
+        "manufacturer": "演示分析仪器厂",
+        "validUntil": "2026-11-20",
+        "status": "在用",
+        "lastCertId": "DEMO-ZS-2025-077"
+      },
+      {
+        "id": "DEMO-BASE-004",
+        "name": "电子天平",
+        "model": "BAL-220",
+        "range": "0~220g",
+        "workshop": "演示质检室",
+        "location": "恒温称量间",
+        "manufacturer": "演示衡器厂",
+        "validUntil": "2026-12-10",
+        "status": "在用",
+        "lastCertId": "DEMO-ZS-2025-091"
+      }
+    ]
+  },
   "auditSeed": [
     {
       "id": "EVT-000",
       "type": "demo.ready",
       "objectId": "DEMO",
       "title": "演示环境已就绪",
-      "detail": "预置轮次与结果仅为合成初始事实；新操作单独留痕。"
+      "detail": "预置轮次、三灯样例与年初底板均为合成初始事实；新操作单独留痕。"
     }
   ]
 }

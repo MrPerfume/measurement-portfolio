@@ -1,5 +1,14 @@
 # 公开安全审计
 
+## 2026-12 v2.0 安全与控件边界复核
+
+- CSP 保持 `default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'`；全站无内联脚本、无外部 URL、无表单网络外发。
+- URL `?scenario=` 仅接受 8 个白名单标识（`weekly`、`intake`、`lab`、`returns`、`certificate`、`audit`、`triage`、`baseline`），非法输入（如 `<script>`）静默回退默认场景且不落 DOM。
+- 场景 7/8 与原 6 场景共用角色守卫、不可变拷贝与操作指纹防重放；黄灯静态档案同步严格不核销 L1 硬伤，年初底板表在内存状态层与活台账物理分离且只读视图零编辑按钮。
+- 全站清除裸 `<select>`、`<datalist>`、`<details>` 与 `window.alert/confirm/prompt`；构建与 `scripts/verify-pages.php` 对全部 12 个 ESM 模块附加同一内容哈希 `?v=<16hex>` 并校验 9 张 PNG 精确尺寸。
+- `scripts/verify.sh` 增加 `/home/<user>/` 私有路径扫描，继续保持零敏感词、零禁止文件、零 40 位提交标识与严格 URL 白名单。
+- 已通过本地 `bash scripts/verify.sh`（7/7）与 `npm run test:e2e`（18/18 三视口 Chromium 全绿，0 console error/warning、0 外呼、0 Cookie/Storage、0 裸原生控件、0 横向溢出）；本条目为本次升级范围的核查记录，不替代全系统安全认证。
+
 ## 2026-10-11 手机定位与交接反馈复核
 
 新增摘要模块只读派生实际交接、轮次明细与已有事件；失败及幂等重放不展示新的成功，审计高亮不创建事实或改变总体统计范围。历史数据只保存介绍／工作区定位标记，不保存业务状态、角色、对象、表单或结果；摘要和高亮只在页面内存。CSP、合成数据、业务守卫、依赖与运行时网络边界保持，开发产物不进入 Pages。

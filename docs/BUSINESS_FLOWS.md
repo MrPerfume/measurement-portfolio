@@ -1,5 +1,31 @@
 # 核心业务流程
 
+<a id="six-scenarios-overview"></a>
+## 八个场景，两条主分支 + 12 月架构亮点
+
+```text
+现场协同：周报检 → 排期确认 → 分次到场 → 登记结果
+实物外送：计划外收件 → 在检跟进 → 分批取回 → 实际领取
+                         ↘ 共用连续证书复核与审计（含实时检索） ↙
+12 月新增：三灯分流（绿灯顺延 / 黄灯硬伤解耦 / 紫灯视觉补扫） → 双层台账（活台账 / 只读底板 / 变动对比）
+```
+
+<a id="triage-case"></a>
+## 2026-12 新增 · 证书三灯分流与硬伤解耦（`?scenario=triage#demo`）
+
+- **现场硬约束**：批量入库不能被慢 OCR/大模型卡死；含「见内页」无文字层扫描件无法靠首页文本层取齐字段；跨厂区委托方抬头开串、标准器超期等 L1 硬伤严禁带病直出；设备型号/量程存在单位拆合（如 `0~0.1MPa` ↔ `0~100kPa`）及多台合证。
+- **绿灯 · 秒扫直通**：语义比对一致且无硬伤，点击「一键更新活台账」直接顺延场景 8 活台账对应设备到期日，写入审计事件并保持幂等防重，绝不触碰年初只读底板。
+- **黄灯 · 硬伤 / 抬头拦停**：L1 质量硬伤锁定「存在硬伤 · 禁直出」。尝试直出入账被严格拦截；静态档案差异收进受控折叠面板支持按需独立同步，**同步静态档案后仍严格不可核销 L1 硬伤**。
+- **紫灯 · 扫不出唤 AI 视觉救场**：封面标注「见内页」的无文字层扫描件，点击「模拟 AI 视觉补扫（含内页）」后提取内页字段并转为「人工核对态」，不自动入账。
+
+<a id="baseline-case"></a>
+## 2026-12 新增 · 双层台账与年初底板对比（`?scenario=baseline#demo`）
+
+- **顶栏 3 态切换**：「现行活台账」「年初原始底板（只读）」「⇄ 变动对比 (N)」。
+- **现行活台账**：支持调拨车间、新增年中设备，并承接场景 7 绿灯证顺延与静态档案同步。
+- **年初原始底板（只读）**：物理隔离只读表冻结年初底数，零编辑入口；无论活台账如何增改调拨或绿灯顺延，底板逐行严格冻结不变。
+- **变动对比**：实时列出新增、调拨、到期顺延与档案同步的前后对照，所有变更均写入审计闭环（可关键词检索）。完整系统双表独立导出支持对 `= + - @` 前缀做公式注入转义。
+
 ## 六个场景，两条分支
 
 ```text
@@ -158,48 +184,48 @@
 
 <p align="center">
   <a href="../assets/screenshots/01-system-overview.png">
-    <img src="../assets/screenshots/01-system-overview.png" alt="计量管理系统整体概览" width="100%">
+    <img src="../assets/screenshots/01-system-overview.png" alt="计量管理系统统一管理概览" width="100%">
   </a><br>
   <strong>统一管理概览</strong><br>
-  从管理问题进入设备台账、排检监督、证书、异常和管理分析，不是单一 CRUD 菜单。
+  从管理问题进入台账、排检、证书分流与跨角色协同工作台。
 </p>
 
 <p align="center">
   <a href="../assets/screenshots/02-instrument-lifecycle.png">
-    <img src="../assets/screenshots/02-instrument-lifecycle.png" alt="单台设备全生命周期" width="100%">
+    <img src="../assets/screenshots/02-instrument-lifecycle.png" alt="双层台账与年初底板对比" width="100%">
   </a><br>
-  <strong>设备全生命周期</strong><br>
-  建档、位置、校验、证书、任务与异常被组织成一条可追溯业务链。
+  <strong>双层台账与年初底板对比</strong><br>
+  物理隔离年初只读底板与现行活台账，支持双轨切换与变动对比。
 </p>
 
 <p align="center">
   <a href="../assets/screenshots/03-calibration-plan.png">
-    <img src="../assets/screenshots/03-calibration-plan.png" alt="排检计划与风险预警" width="100%">
+    <img src="../assets/screenshots/03-calibration-plan.png" alt="排检计划与 12 个月到期负荷" width="100%">
   </a><br>
-  <strong>排检计划监督</strong><br>
-  月度计划、完成进度、逾期风险和下一处理动作统一到管理视图。
+  <strong>排检计划与 12 个月到期负荷</strong><br>
+  计划分布、月度到期负荷、逾期风险与下一处理动作同屏呈现。
 </p>
 
 <p align="center">
   <a href="../assets/screenshots/04-certificate-review.png">
-    <img src="../assets/screenshots/04-certificate-review.png" alt="证书智能复核与人工判断" width="100%">
+    <img src="../assets/screenshots/04-certificate-review.png" alt="证书三灯分流与复核工作台" width="100%">
   </a><br>
-  <strong>证书智能复核</strong><br>
-  结构化解析、候选匹配、置信度、字段冲突和人工建议形成可解释协作。
+  <strong>证书三灯分流与复核工作台</strong><br>
+  两段极速扫证、硬伤与档案解耦、按需视觉兜底，高分不绕过 L1 守卫。
 </p>
 
 <p align="center">
   <a href="../assets/screenshots/05-submission-collaboration.png">
-    <img src="../assets/screenshots/05-submission-collaboration.png" alt="送检及跨角色协同" width="100%">
+    <img src="../assets/screenshots/05-submission-collaboration.png" alt="送检先批次后明细与三槽操作列" width="100%">
   </a><br>
-  <strong>送检跨角色协同</strong><br>
-  车间交接、检测方在检、回件领取与下一动作被连接成连续队列。
+  <strong>送检先批次后明细与三槽操作列</strong><br>
+  按批次组织送检进度与明细展开，固定三槽操作列降低误触与长列表负担。
 </p>
 
 <p align="center">
   <a href="../assets/screenshots/06-quality-governance.png">
-    <img src="../assets/screenshots/06-quality-governance.png" alt="异常、质量与审计治理" width="100%">
+    <img src="../assets/screenshots/06-quality-governance.png" alt="现场异常闭环跟进" width="100%">
   </a><br>
-  <strong>异常与质量治理</strong><br>
-  发现、分派、截止、重复命中、重开、复扫与关闭构成可审计闭环。
+  <strong>现场异常闭环跟进</strong><br>
+  发现、分派、截止跟进、复核与关闭形成可审计治理闭环。
 </p>

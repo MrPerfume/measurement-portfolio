@@ -20,7 +20,7 @@ function freeze(value) {
 }
 const transfer = { recordId: 'DEMO-ROUND-0044', itemIds: ['DEMO-ROUND-0044-EQ-1'], destination: 'metering', at: '2026-09-07T14:00' };
 
-test('六场景三角色引导只读派生，导航不承诺其他场景的初始取回数量', () => {
+test('八场景三角色引导只读派生，导航不承诺其他场景的初始取回数量', () => {
   for (const scene of data.scenarios) for (const role of data.roles) {
     const state = freeze({ ...initial(scene.id), activeRole: role.id });
     const before = structuredClone(state);
@@ -106,4 +106,24 @@ test('全部证书确认与整体闭环的提示仍分开', () => {
   state.certificates.forEach((value) => { value.status = 'confirmed'; });
   assert.match(taskGuidance(freeze(state)), /队列证书已全部确认/);
   assert.match(taskGuidance(state), /不单独证明整体闭环/);
+});
+
+test('三灯分流与双层台账提示随操作状态实时更新且保持只读', () => {
+  let state = initial('triage');
+  assert.match(taskGuidance(freeze(state)), /绿灯/);
+  assert.match(taskGuidance(state), /黄灯/);
+  assert.match(taskGuidance(state), /紫灯/);
+  state = act(state, 'applyGreenTriage', { sampleId: 'DEMO-TRIAGE-GREEN-01' });
+  state = act(state, 'syncAmberArchive', { sampleId: 'DEMO-TRIAGE-AMBER-01' });
+  state = act(state, 'runPurpleVisionScan', { sampleId: 'DEMO-TRIAGE-PURPLE-01' });
+  assert.match(taskGuidance(state), /双层台账/);
+
+  let base = initial('baseline');
+  assert.match(taskGuidance(base), /差异 0 项/);
+  base = act(base, 'setBaselineTab', { tab: 'frozen' });
+  assert.match(taskGuidance(base), /年初原始底板（只读）/);
+  base = act(base, 'setBaselineTab', { tab: 'diff' });
+  assert.match(taskGuidance(base), /完全一致/);
+  base = act(base, 'applyGreenTriage', { sampleId: 'DEMO-TRIAGE-GREEN-01' });
+  assert.match(taskGuidance(base), /1 项变动对比/);
 });
